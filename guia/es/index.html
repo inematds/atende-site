@@ -396,14 +396,14 @@
   <figure class="f2"><img src="../assets/banner-es.jpg" alt="atende-site: el cliente pregunta y la respuesta viene de tu sitio; lo que el sitio no dice va al vendedor en Telegram" width="1400" height="788"></figure>
   <div class="h-bot">
     <div class="cta">
-      <a class="btn" href="#comecar">Copiar el pedido y empezar
+      <a class="btn" id="copiarTopo" href="#comecar">Copiar el pedido y empezar
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
       <a class="btn ghost" href="#jeitos">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Ver las 4 piezas</a>
     </div>
     <ul class="fatos">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis y abierto. Sin saber programar: pegas un pedido en tu IA.</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>La IA es tu suscripción de Claude o de ChatGPT. Ninguna clave de API.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>La IA es tu suscripción de Claude o de ChatGPT. Ninguna clave de API (el acceso de pago por uso).</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>En 40 preguntas de prueba: ninguna afirmación sin fuente, y las 12 sin respuesta en el sitio fueron al vendedor.</span></li>
     </ul>
   </div>
@@ -594,7 +594,7 @@
       <p class="num">Pieza 4</p>
       <h3>El panel</h3>
       <p class="bom">Para que veas todo y decidas cuándo la atención anda sola.</p>
-      <p>Muestra las conversaciones en vivo, las que fueron al vendedor, las preguntas más frecuentes y la información que falta en el sitio. Marcas cada respuesta (correcta, incompleta, inventada…) y pruebas preguntas sin involucrar a ningún cliente. Cambiar la manera en que la IA responde pasa por cuarentena: vale solo en tus pruebas hasta que lo apruebes.</p>
+      <p>Muestra las conversaciones en vivo, las que fueron al vendedor, las preguntas más frecuentes y la información que falta en el sitio. Marcas cada respuesta (correcta, incompleta, inventada…) y pruebas preguntas sin involucrar a ningún cliente. Cambiar la manera en que la IA responde pasa por cuarentena: vale solo en tus pruebas hasta que lo apruebes. La homologación es la fase del medio: conversaciones de verdad, pero en un chat y un número de WhatsApp de prueba, antes de abrirlo a los clientes.</p>
       <p class="analogia"><b>Como en el día a día:</b> el empleado nuevo pasa una semana atendiendo contigo al lado. Solo después lo dejas solo en el mostrador.</p>
       <ul class="chips"><li>prueba · homologación · producción</li><li>exporta las conversaciones a una hoja de cálculo</li><li>informe del día y de la semana</li></ul>
       </div>
@@ -676,7 +676,7 @@
       <h3>Necesitas</h3>
       <ul class="lista sim">
         <li><div><strong>Un sitio con la información escrita.</strong><span>Precio, plazo, forma de pago, contacto. Lo que no esté allí va al vendedor.</span></div></li>
-        <li><div><strong>Una IA por suscripción.</strong><span>Claude Pro (o superior) con Claude Code, o ChatGPT de pago con Codex. Ella instala el sistema y también es quien responde a los clientes.</span></div></li>
+        <li><div><strong>Una IA por suscripción.</strong><span>Claude Pro (o superior) con Claude Code, o ChatGPT de pago con Codex. Ella instala el sistema y también es quien responde a los clientes. Los números de esta página se midieron con Claude; con Codex, todavía no. Si se acaba la cuota del plan, la duda va al vendedor.</span></div></li>
         <li><div><strong>Para atender de verdad: un servidor.</strong><span>Una VPS pequeña (desde unos 5 dólares al mes) y una dirección con candado (HTTPS). Para probar, tu computadora basta.</span></div></li>
         <li><div><strong>Para los canales:</strong><span>un grupo en Telegram con los vendedores y, si quieres WhatsApp, un número solo para eso.</span></div></li>
       </ul>
@@ -749,7 +749,7 @@
     <details><summary>¿Aprende solo con lo que responden los vendedores?</summary><p>No, a propósito. La fuente es el sitio. El panel muestra lo que faltó ("descuento: 2 preguntas sin respuesta"); tú lo publicas en el sitio y, a la hora siguiente, empieza a responderlo.</p></details>
     <details><summary>¿Y si cambio el precio en el sitio?</summary><p>En la lectura siguiente (hasta una hora) pasa a responder el precio nuevo, y las respuestas guardadas con el precio viejo se descartan.</p></details>
     <details><summary>¿Dónde quedan los datos de mis clientes?</summary><p>En tu servidor, en una base de datos a la que solo tú accedes. Las conversaciones se borran después de 180 días (puedes cambiarlo), y el vendedor ve solo los 4 últimos dígitos del teléfono.</p></details>
-    <details><summary>¿Puedo usarlo en el WhatsApp que ya uso en la empresa?</summary><p>Para pruebas, usa un número aparte: la forma de prueba (Evolution) no es oficial y puede llevar a un bloqueo. Para atender clientes, usa la API oficial de Meta.</p></details>
+    <details><summary>¿Puedo usarlo en el WhatsApp que ya uso en la empresa?</summary><p>Para pruebas, usa un número aparte: la forma de prueba (Evolution, un programa no oficial que conecta un número común) puede llevar a un bloqueo. Para atender clientes, usa la API oficial de Meta, el camino oficial y de pago de WhatsApp para empresas.</p></details>
   </div>
 </div></div></section>
 
@@ -797,6 +797,7 @@
     var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
     document.body.removeChild(a); return feito;
   }
+  var topo=document.getElementById('copiarTopo'); if(topo) topo.addEventListener('click',function(){ if(direto()) ok(); });   /* o botão do topo também copia */
   bt.addEventListener('click',function(){
     if(direto()){ ok(); return; }
     var resolvido=false;

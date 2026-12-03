@@ -396,14 +396,14 @@
   <figure class="f2"><img src="assets/banner.jpg" alt="atende-site: o cliente pergunta e a resposta vem do seu site; o que o site não diz vai ao vendedor no Telegram" width="1400" height="788"></figure>
   <div class="h-bot">
     <div class="cta">
-      <a class="btn" href="#comecar">Copiar o pedido e começar
+      <a class="btn" id="copiarTopo" href="#comecar">Copiar o pedido e começar
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
       <a class="btn ghost" href="#jeitos">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Ver as 4 peças</a>
     </div>
     <ul class="fatos">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis e aberto. Sem saber programar: você cola um pedido na sua IA.</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A IA é a sua assinatura do Claude ou do ChatGPT. Nenhuma chave de API.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A IA é a sua assinatura do Claude ou do ChatGPT. Nenhuma chave de API (o acesso pago por uso).</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Em 40 perguntas de teste: nenhuma afirmação sem fonte, e todas as 12 sem resposta no site foram ao vendedor.</span></li>
     </ul>
   </div>
@@ -594,7 +594,7 @@
       <p class="num">Peça 4</p>
       <h3>O painel</h3>
       <p class="bom">Para você ver tudo e decidir quando o atendimento anda sozinho.</p>
-      <p>Mostra as conversas ao vivo, as que foram ao vendedor, as perguntas mais frequentes e as informações que faltam no site. Você marca cada resposta (correta, incompleta, inventada…) e testa perguntas sem envolver cliente nenhum. Mudar o jeito da IA responder passa por quarentena: vale só nos seus testes até você aprovar.</p>
+      <p>Mostra as conversas ao vivo, as que foram ao vendedor, as perguntas mais frequentes e as informações que faltam no site. Você marca cada resposta (correta, incompleta, inventada…) e testa perguntas sem envolver cliente nenhum. Mudar o jeito da IA responder passa por quarentena: vale só nos seus testes até você aprovar. Homologação é a fase do meio: conversas de verdade, mas num chat e num número de WhatsApp de teste, antes de soltar para os clientes.</p>
       <p class="analogia"><b>Como no dia a dia:</b> o funcionário novo passa uma semana atendendo com você ao lado. Só depois você o deixa sozinho no balcão.</p>
       <ul class="chips"><li>teste · homologação · produção</li><li>exporta as conversas em planilha</li><li>relatório do dia e da semana</li></ul>
       </div>
@@ -676,7 +676,7 @@
       <h3>Você precisa de</h3>
       <ul class="lista sim">
         <li><div><strong>Um site com as informações escritas.</strong><span>Preço, prazo, forma de pagamento, contato. O que não estiver lá vai para o vendedor.</span></div></li>
-        <li><div><strong>Uma IA pela assinatura.</strong><span>Claude Pro (ou maior) com o Claude Code, ou ChatGPT pago com o Codex. Ela instala o sistema e também é quem responde os clientes.</span></div></li>
+        <li><div><strong>Uma IA pela assinatura.</strong><span>Claude Pro (ou maior) com o Claude Code, ou ChatGPT pago com o Codex. Ela instala o sistema e também é quem responde os clientes. Os números desta página foram medidos com o Claude; com o Codex, ainda não. Se a cota do plano acabar, a dúvida vai para o vendedor.</span></div></li>
         <li><div><strong>Para atender de verdade: um servidor.</strong><span>Uma VPS pequena (a partir de uns 5 dólares por mês) e um endereço com cadeado (HTTPS). Para testar, o seu computador basta.</span></div></li>
         <li><div><strong>Para os canais:</strong><span>um grupo no Telegram com os vendedores e, se quiser WhatsApp, um número só para isso.</span></div></li>
       </ul>
@@ -749,7 +749,7 @@
     <details><summary>Ele aprende sozinho com o que os vendedores respondem?</summary><p>Não, de propósito. A fonte é o site. O painel mostra o que faltou ("desconto: 2 perguntas sem resposta"); você publica no site e, na hora seguinte, ele passa a responder.</p></details>
     <details><summary>E se eu mudar o preço no site?</summary><p>Na leitura seguinte (até uma hora) ele passa a responder o preço novo, e as respostas guardadas com o preço velho são descartadas.</p></details>
     <details><summary>Os dados dos meus clientes ficam onde?</summary><p>No seu servidor, num banco de dados que só você acessa. As conversas são apagadas depois de 180 dias (você pode mudar), e o vendedor vê só os 4 últimos dígitos do telefone.</p></details>
-    <details><summary>Posso usar no WhatsApp que já uso na empresa?</summary><p>Para testes, use um número separado: a forma de teste (Evolution) não é oficial e pode levar a bloqueio. Para atender clientes, use a API oficial da Meta.</p></details>
+    <details><summary>Posso usar no WhatsApp que já uso na empresa?</summary><p>Para testes, use um número separado: a forma de teste (Evolution, um programa não oficial que conecta um número comum) pode levar a bloqueio. Para atender clientes, use a API oficial da Meta, o caminho oficial e pago do WhatsApp para empresas.</p></details>
   </div>
 </div></div></section>
 
@@ -797,6 +797,7 @@
     var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
     document.body.removeChild(a); return feito;
   }
+  var topo=document.getElementById('copiarTopo'); if(topo) topo.addEventListener('click',function(){ if(direto()) ok(); });   /* o botão do topo também copia */
   bt.addEventListener('click',function(){
     if(direto()){ ok(); return; }
     var resolvido=false;

@@ -396,14 +396,14 @@
   <figure class="f2"><img src="../assets/banner-en.jpg" alt="atende-site: the customer asks and the answer comes from your website; what the website doesn't say goes to the salesperson on Telegram" width="1400" height="788"></figure>
   <div class="h-bot">
     <div class="cta">
-      <a class="btn" href="#comecar">Copy the request and start
+      <a class="btn" id="copiarTopo" href="#comecar">Copy the request and start
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
       <a class="btn ghost" href="#jeitos">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>See the 4 parts</a>
     </div>
     <ul class="fatos">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free and open. No coding: you paste a request into your AI.</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The AI is your own Claude or ChatGPT subscription. No API key.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The AI is your own Claude or ChatGPT subscription. No API key (pay-per-use access).</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>In 40 test questions: no claim without a source, and all 12 questions the website doesn't answer went to the salesperson.</span></li>
     </ul>
   </div>
@@ -594,7 +594,7 @@
       <p class="num">Part 4</p>
       <h3>The dashboard</h3>
       <p class="bom">So you see everything and decide when the support runs on its own.</p>
-      <p>It shows the conversations live, the ones that went to a salesperson, the most frequent questions and the information missing from your website. You mark each answer (correct, incomplete, made up…) and test questions without involving any customer. Changing how the AI answers goes through quarantine: it applies only to your tests until you approve.</p>
+      <p>It shows the conversations live, the ones that went to a salesperson, the most frequent questions and the information missing from your website. You mark each answer (correct, incomplete, made up…) and test questions without involving any customer. Changing how the AI answers goes through quarantine: it applies only to your tests until you approve. Staging is the middle phase: real conversations, but on a test chat and a test WhatsApp number, before going live for customers.</p>
       <p class="analogia"><b>Like in everyday life:</b> the new employee spends a week serving customers with you beside them. Only then do you leave them alone at the counter.</p>
       <ul class="chips"><li>test · staging · production</li><li>exports conversations to a spreadsheet</li><li>daily and weekly report</li></ul>
       </div>
@@ -676,7 +676,7 @@
       <h3>You need</h3>
       <ul class="lista sim">
         <li><div><strong>A website with the information written down.</strong><span>Price, deadlines, payment methods, contact. What isn't there goes to the salesperson.</span></div></li>
-        <li><div><strong>An AI through a subscription.</strong><span>Claude Pro (or higher) with Claude Code, or paid ChatGPT with Codex. It installs the system and is also the one that answers your customers.</span></div></li>
+        <li><div><strong>An AI through a subscription.</strong><span>Claude Pro (or higher) with Claude Code, or paid ChatGPT with Codex. It installs the system and is also the one that answers your customers. The numbers on this page were measured with Claude; with Codex, not yet. If your plan quota runs out, the question goes to a salesperson.</span></div></li>
         <li><div><strong>To serve real customers: a server.</strong><span>A small VPS (starting at around 5 dollars a month) and an address with a padlock (HTTPS). To test, your computer is enough.</span></div></li>
         <li><div><strong>For the channels:</strong><span>a Telegram group with your salespeople and, if you want WhatsApp, a number just for this.</span></div></li>
       </ul>
@@ -749,7 +749,7 @@
     <details><summary>Does it learn on its own from what the salespeople answer?</summary><p>No, on purpose. The source is the website. The dashboard shows what was missing ("discount: 2 unanswered questions"); you publish it on your website and, within the next hour, it starts answering.</p></details>
     <details><summary>What if I change the price on the website?</summary><p>On the next reading (within an hour) it starts answering with the new price, and the saved answers with the old price are discarded.</p></details>
     <details><summary>Where is my customers' data kept?</summary><p>On your server, in a database only you can access. Conversations are deleted after 180 days (you can change this), and the salesperson sees only the last 4 digits of the phone number.</p></details>
-    <details><summary>Can I use it on the WhatsApp I already use at my company?</summary><p>For tests, use a separate number: the test method (Evolution) is not official and can lead to a block. To serve customers, use Meta's official API.</p></details>
+    <details><summary>Can I use it on the WhatsApp I already use at my company?</summary><p>For tests, use a separate number: the test method (Evolution, an unofficial program that connects a regular number) can lead to a block. To serve customers, use Meta's official API, the official paid WhatsApp route for businesses.</p></details>
   </div>
 </div></div></section>
 
@@ -797,6 +797,7 @@
     var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
     document.body.removeChild(a); return feito;
   }
+  var topo=document.getElementById('copiarTopo'); if(topo) topo.addEventListener('click',function(){ if(direto()) ok(); });   /* o botão do topo também copia */
   bt.addEventListener('click',function(){
     if(direto()){ ok(); return; }
     var resolvido=false;
