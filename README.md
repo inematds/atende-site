@@ -1,0 +1,83 @@
+# atende-site
+
+**🇧🇷 Português · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+
+## O que é
+
+Seu cliente pergunta no chat do site ou no WhatsApp e recebe a resposta na hora, **tirada só do que está escrito no seu site**, com o link da página que prova. Quando o site não tem a resposta, o atende-site não inventa: passa a dúvida para o grupo dos vendedores no Telegram, e a resposta do vendedor volta para o cliente no mesmo canal. Um painel mostra as conversas, o que faltou no site e deixa você avaliar cada resposta antes de soltar o atendimento sozinho. Roda no seu servidor (Python, SQLite, Docker opcional); a IA é qualquer CLI de assinatura, como `claude -p`.
+
+📖 Guia: **https://inematds.github.io/atende-site/guia/**
+<!-- VIDEO: entra aqui o link do vídeo explicativo -->
+
+## O que faz
+
+- **Lê o site sozinho** a cada 60 minutos (sitemap, links internos, `robots.txt`), guarda o texto original e as versões, e só reprocessa o que mudou. Página fora do ar por um momento não some da base; página apagada (404/410) sai.
+- **Responde só com fonte.** A IA devolve um JSON com a resposta e o trecho exato de cada fonte. O código confere: a fonte existe, foi recuperada agora, está vigente, o trecho está no texto da página e todo número citado aparece nela. Depois um segundo modelo confere de novo. Reprovou → vai para o humano.
+- **Não inventa preço, desconto nem condição.** Perguntou o que o site não diz → *"Não encontrei essa informação em nosso site. Encaminhei sua dúvida para nossa equipe."* (só depois de o Telegram confirmar o envio).
+- **Telegram dos vendedores:** botões **Assumir** e **Encerrar**, resposta por *reply*. Um vendedor por vez, só os autorizados; a IA fica quieta enquanto o humano atende e volta quando ele encerra.
+- **WhatsApp com provedor trocável:** Evolution para testes (número separado), Cloud API oficial da Meta para produção. Mensagens duplicadas são ignoradas; envio com retentativa e aviso ao vendedor se não entregar.
+- **Widget de uma linha** no site, com histórico, fontes clicáveis, reconexão e sessão isolada por cliente.
+- **Painel `/admin`:** visão geral, conversas ao vivo, pesquisa no histórico, encaminhados, sem resposta, base de conhecimento, páginas, **Testar IA**, configurações (mudança no motor passa por quarentena), auditoria com avaliação manual, logs e exportação CSV.
+- **Relatórios:** perguntas mais frequentes e **informações ausentes no site** — o que publicar para o atendimento resolver sozinho.
+- **Três modos:** TESTE (nada sai), HOMOLOGAÇÃO (número e chat de teste), PRODUÇÃO (só com a aprovação AL4 registrada).
+
+## O processo, do início ao fim
+
+| # | Passo | Comando | Quem |
+|---|---|---|---|
+| 1 | Instalar | `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt` | 🧠 você |
+| 2 | Configurar o site e os segredos | editar `config.yaml` (`empresa.url`) e `cp .env.example .env` | 🧠 você |
+| 3 | Rodar os testes | `.venv/bin/pytest -q` | ⚙️ script |
+| 4 | Coletar o site | `./atende coletar` | ⚙️ script |
+| 5 | Perguntar pelo terminal | `./atende perguntar "quanto custa o curso X?"` | 🤖 `claude -p` |
+| 6 | Medir a qualidade (§30) | `.venv/bin/python scripts/avaliar.py` → `docs/AVALIACAO.md` | 🤖 `claude -p` |
+| 7 | Subir o serviço | `./atende serve` (ou `docker compose up -d --build`) | ⚙️ serviço |
+| 8 | Ligar o widget no site | `<script src="https://SEU-DOMINIO/widget/chat.js" async></script>` | 🧠 você |
+| 9 | Ligar Telegram e WhatsApp de teste | `.env` + `telegram.enabled` / `whatsapp.enabled`, modo `homologacao` | 🧠 você |
+| 10 | Homologar (AL4) | conversar, avaliar no painel, ler Auditoria e Sem resposta | 🧠 você |
+| 11 | Aprovar e ir para produção | painel → Configurações → Registrar AL4 → modo `producao` | 🧠 você |
+| 12 | Rotina | atualização do site a cada 60 min, fila de envio, reenvio ao Telegram, backup diário | ⚙️ serviço/timer |
+
+## Instalar numa VPS limpa
+
+```bash
+git clone https://github.com/inematds/atende-site.git && cd atende-site
+cp .env.example .env && chmod 600 .env     # preencha ADMIN_SENHA e SESSAO_SEGREDO
+nano config.yaml                           # empresa.nome, empresa.url, modo
+docker compose up -d --build               # porta 127.0.0.1:8080
+curl -s 127.0.0.1:8080/pronto              # depois da primeira coleta: {"pronto": true, ...}
+```
+
+Publique por um proxy HTTPS (Nginx/Caddy) apontando para `127.0.0.1:8080`, incluindo `/api/`, `/widget/`, `/webhook/` e `/admin`. Sem Docker: `services/atende-site.service` (systemd) e `services/atende-site-backup.timer`. Detalhes: [docs/INSTALACAO.md](docs/INSTALACAO.md).
+
+## Operação
+
+| Quero… | Como |
+|---|---|
+| Trocar o site atendido | `empresa.url` no `config.yaml` e reiniciar; depois `./atende coletar` |
+| Atualizar a base agora | `./atende coletar` ou painel → Páginas → Atualizar agora |
+| Ver as páginas coletadas | `./atende paginas` ou painel → Páginas |
+| Testar perguntas sem cliente | `./atende perguntar "..."` ou painel → Testar IA |
+| Autorizar um vendedor | `telegram.vendedores` no `config.yaml` ou `./atende vendedor add <telegram_id> --nome Ana` |
+| Trocar o modelo de IA | painel → Configurações (`ia.comando`, entra em quarentena) ou `config.yaml` |
+| Reiniciar | `docker compose restart` ou `systemctl restart atende-site` |
+| Ver logs e filas | painel → Logs; `./atende fila`; `docker compose logs -f` |
+| Recuperar depois de queda | nada: estados, fila de envio e encaminhamentos ficam no banco e são retomados |
+| Backup / restaurar | `./atende backup` · `./atende restaurar <arquivo>` (com o serviço parado) |
+| Relatórios | `./atende auditoria` (diário) · `./atende semanal` (propostas) |
+
+## Documentação
+
+[Especificação](docs/ESPECIFICACAO.md) · [Instalação](docs/INSTALACAO.md) · [WhatsApp](docs/WHATSAPP.md) · [Telegram](docs/TELEGRAM.md) · [Segurança e LGPD](docs/SEGURANCA.md) · [Monitoramento](docs/MONITORAMENTO.md) · [Avaliação medida](docs/AVALIACAO.md) · [Playbook](PLAYBOOK.md)
+
+## Limites desta versão
+
+- WhatsApp só texto (áudio, imagem e documento recebem aviso de limitação).
+- Banco SQLite: bom para um site e algumas centenas de conversas por dia. Volume maior → Postgres + pgvector.
+- Sem embeddings por padrão: a busca é textual com sinônimos. Ligue embeddings locais quando tiver o modelo no servidor.
+- Páginas que só existem com JavaScript não são lidas (Playwright não vem instalado).
+- Testes passando não garantem comportamento futuro: homologue com o seu site antes da produção.
+
+## Licença
+
+MIT.

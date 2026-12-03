@@ -1,0 +1,98 @@
+# atende-site — configuração central (§4). Segredos ficam no .env, nunca aqui.
+empresa:
+  nome: "Escola Exemplo"
+  url: "http://127.0.0.1:18765/"          # troque pela URL do site real
+  idioma: "pt-BR"
+
+modo: teste            # teste | homologacao | producao
+
+coleta:
+  dominios_autorizados: []               # vazio = só o domínio da url
+  incluir: []                            # prefixos de caminho permitidos (vazio = todos)
+  excluir: ["/admin", "/login", "/carrinho", "/minha-conta"]
+  max_paginas: 200
+  max_bytes_pagina: 2000000
+  intervalo_req_s: 0.5
+  timeout_s: 15
+  frequencia_min: 60
+  pdfs: false
+  javascript: false                      # Playwright só quando necessário (não instalado por padrão)
+  permitir_rede_local: true              # demonstração local
+  user_agent: "atende-site/0.1 (+coletor)"
+
+conhecimento:
+  bloco_min_tokens: 300
+  bloco_max_tokens: 600
+  sobreposicao_tokens: 60
+
+embeddings:
+  provedor: nenhum                       # nenhum | ollama | openai_compat (só com autorização)
+  modelo: ""
+  url: ""
+
+pesquisa:
+  trechos: 6
+  max_contexto_tokens: 3500
+
+ia:
+  motor: cli                             # cli (assinatura) | fake (testes) | openai_compat (só com autorização)
+  comando: ["claude", "-p", "--model", "claude-sonnet-5-5"]
+  verificador_comando: []                # vazio = mesmo comando; ex.: ["codex","exec","-"]
+  campo_saida: ""                        # "texto" se o comando devolver envelope JSON (ex.: EngineBridge run)
+  # Com EngineBridge (troca de motor/conta quando a cota acaba):
+  # comando: ["python3","-m","enginebridge","run","--project","atende-site","--stage","resposta"]
+  # campo_saida: "texto"
+  verificador_ia: true                   # além das checagens determinísticas
+  timeout_s: 90
+  retentativas: 1
+
+atendimento:
+  nome_assistente: "Assistente Virtual"
+  saudacao: "Olá! Como posso ajudar você hoje?"
+  estilo: "Direto, objetivo e cordial"
+  mensagem_encaminhamento: "Não encontrei essa informação em nosso site. Encaminhei sua dúvida para nossa equipe de atendimento."
+  mensagem_fila: "Não encontrei essa informação em nosso site. Nossa equipe ainda não pôde ser notificada; sua dúvida ficou registrada e será enviada assim que possível."
+  mensagem_midia: "Por enquanto consigo ler apenas mensagens de texto. Pode escrever sua dúvida?"
+  mostrar_fontes: true
+  verificar_antes: true
+  registrar_conversas: true
+  encaminhar_sem_resposta: true
+  permitir_humano: true
+  base_vencida_horas: 6                  # base mais velha que isso → perguntas de preço vão ao humano
+  horario_vendedores: "seg-sex 09:00-18:00"
+
+whatsapp:
+  provider: evolution                    # evolution | meta
+  enabled: false
+  evolution:
+    base_url: ${EVOLUTION_URL}
+    api_key: ${EVOLUTION_API_KEY}
+    instance: atendimento
+  meta:
+    phone_number_id: ${META_PHONE_ID}
+    access_token: ${META_TOKEN}
+    app_secret: ${META_APP_SECRET}
+    verify_token: ${META_VERIFY_TOKEN}
+
+telegram:
+  enabled: false
+  token: ${TELEGRAM_TOKEN}
+  grupo_id: ${TELEGRAM_GRUPO_ID}
+  segredo_webhook: ${TELEGRAM_SEGREDO}
+  vendedores: []                         # IDs numéricos autorizados
+  alertas_chat_id: ${TELEGRAM_ALERTAS_ID} # grupo operacional, separado do comercial
+
+retencao:
+  conversas_dias: 180
+
+widget:
+  cor: "#FACC15"
+  titulo: "Atendimento"
+  origens_permitidas: ["*"]
+
+admin:
+  senha: ${ADMIN_SENHA}
+  segredo_sessao: ${SESSAO_SEGREDO}
+
+publico:
+  url_api: ""                            # domínio público (para links e webhooks)

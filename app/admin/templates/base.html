@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block titulo %}Painel{% endblock %} · atende-site</title>
+<link rel="stylesheet" href="/admin/static/painel.css"></head>
+<body data-auto="{% block auto %}0{% endblock %}">
+<aside class="menu">
+  <div class="marca">atende<b>-site</b><small>{{ empresa }}</small></div>
+  <span class="modo modo-{{ modo }}">{{ modo|upper }}</span>
+  <nav>
+    {% set itens = [('visao','/admin','Visão geral'),('conversas','/admin/conversas','Conversas'),('andamento','/admin/andamento','Em andamento'),
+      ('encaminhados','/admin/encaminhados','Encaminhados'),('sem_resposta','/admin/sem-resposta','Sem resposta'),('conhecimento','/admin/base','Base de conhecimento'),
+      ('paginas','/admin/paginas','Páginas'),('testar','/admin/testar','Testar IA'),('config','/admin/config','Configurações'),
+      ('auditoria','/admin/auditoria','Auditoria'),('logs','/admin/logs','Logs')] %}
+    {% for chave, url, nome in itens %}<a href="{{ url }}" class="{{ 'ativo' if aba == chave or (aba=='conversa' and chave=='conversas') else '' }}">{{ nome }}</a>{% endfor %}
+  </nav>
+  <div class="vivo" id="vivo">● ao vivo</div>
+  <a class="sair" href="/admin/sair">Sair</a>
+</aside>
+<main>{% block corpo %}{% endblock %}</main>
+<script>
+const ev = new EventSource('/admin/eventos'); const vivo = document.getElementById('vivo');
+ev.onopen = () => vivo.classList.add('on'); ev.onerror = () => vivo.classList.remove('on');
+['mensagem','estado','encaminhamento'].forEach(t => ev.addEventListener(t, () => {
+  if (document.body.dataset.auto === '1') { clearTimeout(window._r); window._r = setTimeout(() => location.reload(), 800); }
+  vivo.classList.add('pulso'); setTimeout(() => vivo.classList.remove('pulso'), 600); }));
+</script>
+{% block js %}{% endblock %}
+</body></html>

@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block titulo %}Configurações{% endblock %}
+{% block corpo %}<h1>Configurações</h1>
+{% if erro %}<p class="alerta">{{ erro }}</p>{% endif %}
+<p class="sub">Mudanças que afetam o motor ({{ motor|join(', ') }}) entram em <b>quarentena</b>: valem só no Testar IA até você aprovar. As demais valem na hora.</p>
+<div class="duas"><section>
+<h2>Comportamento do atendimento</h2>
+{% set a = cfg.atendimento %}
+{% for campo, rotulo, valor, tipo in [
+ ('atendimento.nome_assistente','Nome do assistente',a.nome_assistente,'texto'),('atendimento.saudacao','Mensagem inicial',a.saudacao,'texto'),
+ ('atendimento.estilo','Estilo das respostas',a.estilo,'texto'),('atendimento.mensagem_encaminhamento','Quando não encontrar uma resposta',a.mensagem_encaminhamento,'texto'),
+ ('coleta.frequencia_min','Frequência de atualização do site (min)',cfg.coleta.frequencia_min,'json')] %}
+<form method="post" class="campo"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="campo" value="{{ campo }}">
+<label>{{ rotulo }}</label><input name="valor" value="{{ valor }}"><button class="sec">Salvar</button></form>{% endfor %}
+{% for campo, rotulo, valor in [('atendimento.mostrar_fontes','Mostrar fontes das respostas',a.mostrar_fontes),('atendimento.verificar_antes','Verificar respostas antes do envio',a.verificar_antes),
+ ('atendimento.registrar_conversas','Registrar conversas',a.registrar_conversas),('atendimento.encaminhar_sem_resposta','Encaminhar perguntas sem resposta',a.encaminhar_sem_resposta),
+ ('atendimento.permitir_humano','Permitir intervenção humana',a.permitir_humano)] %}
+<form method="post" class="campo chave"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="campo" value="{{ campo }}">
+<input type="hidden" name="valor" value="{{ 'false' if valor else 'true' }}"><button class="interruptor {{ 'on' if valor }}">{{ '✔' if valor else '✕' }}</button><label>{{ rotulo }}</label></form>{% endfor %}
+</section><section>
+<h2>Modo de funcionamento</h2>
+<p>Atual: <span class="modo modo-{{ cfg.modo }}">{{ cfg.modo|upper }}</span></p>
+<table><tr><td><b>TESTE</b></td><td>Conversas simuladas, nada sai para clientes reais.</td></tr><tr><td><b>HOMOLOGAÇÃO</b></td><td>Chat de teste e número de WhatsApp separado.</td></tr><tr><td><b>PRODUÇÃO</b></td><td>Atendimento real, só depois da aprovação AL4.</td></tr></table>
+{% for m in ['teste','homologacao','producao'] %}<form method="post" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="campo" value="modo"><input type="hidden" name="valor" value="{{ m }}"><button class="sec">{{ m }}</button></form>{% endfor %}
+<h2>Aprovação AL4</h2>{% for p in aprov %}<p>✔ {{ p.nivel }} por {{ p.quem }} em {{ p.criada_em[:10] }} — {{ p.nota }}</p>{% else %}
+<form method="post" action="/admin/aprovar-al4"><input type="hidden" name="csrf" value="{{ csrf }}"><input name="quem" placeholder="Quem aprova" required><input name="nota" placeholder="Relatório de homologação conferido"><button>Registrar AL4</button></form>{% endfor %}
+<h2>Integrações</h2><pre>{{ {'whatsapp': cfg.whatsapp, 'telegram': cfg.telegram, 'ia': cfg.ia, 'embeddings': cfg.embeddings}|tojson(indent=1) }}</pre>
+</section></div>
+<h2>Histórico de mudanças</h2><table class="lista"><tr><th>#</th><th>Campo</th><th>Valor</th><th>Status</th><th>Quando</th><th></th></tr>
+{% for m in muds %}<tr><td>{{ m.id }}</td><td>{{ m.campo }}</td><td class="texto">{{ m.valor }}</td><td><span class="estado e-{{ m.status }}">{{ m.status }}</span></td><td>{{ m.criada_em[5:16].replace('T',' ') }}</td>
+<td>{% if m.status == 'quarentena' %}<form method="post" action="/admin/config/{{ m.id }}/aprovar" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Aprovar</button></form>
+<form method="post" action="/admin/config/{{ m.id }}/recusar" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="sec">Recusar</button></form>{% endif %}</td></tr>{% endfor %}</table>{% endblock %}

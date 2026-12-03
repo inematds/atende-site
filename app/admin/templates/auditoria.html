@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block titulo %}Auditoria{% endblock %}
+{% block corpo %}<h1>Auditoria</h1><div class="duas"><section><pre class="relatorio">{{ diario }}</pre></section><section><pre class="relatorio">{{ semanal }}</pre></section></div>
+<h2>Avaliações manuais</h2><table class="lista"><tr><th>Quando</th><th>Pergunta</th><th>Rótulo</th><th>Resposta esperada</th><th>Obs.</th></tr>
+{% for a in avs %}<tr onclick="location='/admin/conversa/{{ a.conversa_id }}'"><td>{{ a.criada_em[5:16].replace('T',' ') }}</td><td class="texto">{{ a.pergunta[:80] }}</td><td><span class="estado e-{{ a.rotulo }}">{{ a.rotulo }}</span></td><td class="texto">{{ a.esperada or '' }}</td><td>{{ a.nota or '' }}</td></tr>
+{% else %}<tr><td colspan="5" class="vazio">Nenhuma avaliação ainda. Abra uma conversa e avalie as respostas.</td></tr>{% endfor %}</table>{% endblock %}

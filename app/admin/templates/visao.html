@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block auto %}1{% endblock %}{% block titulo %}Visão geral{% endblock %}
+{% block corpo %}
+<h1>Visão geral <small>{{ 'hoje' if dias == 1 else 'últimos %d dias' % dias }}</small>
+ <span class="filtros"><a href="?dias=1">Hoje</a><a href="?dias=7">7 dias</a><a href="?dias=30">30 dias</a></span></h1>
+<div class="kpis">
+ <div><small>Conversas</small><b>{{ i.conversas }}</b></div>
+ <div><small>Respondidas pela IA</small><b>{{ i.respondidas }}</b></div>
+ <div><small>Encaminhadas</small><b>{{ i.encaminhadas }}</b></div>
+ <div><small>Resolução automática</small><b>{{ i.resolucao_automatica }}%</b></div>
+ <div><small>Pendentes agora</small><b>{{ i.pendentes }}</b></div>
+ <div><small>Latência média</small><b>{{ (i.latencia_media_ms/1000)|round(1) }} s</b></div>
+ <div><small>Falhas operacionais</small><b>{{ i.falhas_operacionais }}</b></div>
+ <div><small>Reprovações</small><b>{{ i.reprovacoes }}</b></div>
+</div>
+<p class="sub">Última atualização do site: {{ i.ultima_atualizacao.fim if i.ultima_atualizacao else 'nunca' }}
+ {% if i.ultima_atualizacao %}({{ i.ultima_atualizacao.status }}){% endif %}</p>
+<div class="duas">
+<section><h2>Perguntas mais frequentes <small>7 dias</small></h2>
+ {% set maior = (freq[0][1] if freq else 1) %}
+ {% for tema, n in freq %}<div class="barra"><span>{{ tema }}</span><i style="width:{{ (100*n/maior)|int }}%"></i><b>{{ n }}</b></div>{% else %}<p class="vazio">Sem perguntas ainda.</p>{% endfor %}
+</section>
+<section><h2>Informações ausentes no site <small>7 dias</small></h2>
+ <table><tr><th>Informação</th><th>Perguntas sem resposta</th></tr>
+ {% for a in aus %}<tr><td>{{ a.tema }}</td><td>{{ a.perguntas }}</td></tr>{% else %}<tr><td colspan="2" class="vazio">Nada ausente.</td></tr>{% endfor %}</table>
+</section></div>
+<h2>Conversas recentes</h2>{% include "_lista.html" %}
+{% endblock %}

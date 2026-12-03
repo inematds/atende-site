@@ -1,0 +1,15 @@
+# systemd (instalação sem Docker). Copie para /etc/systemd/system/ e ajuste User e WorkingDirectory.
+[Unit]
+Description=atende-site (atendimento fundamentado no site)
+After=network-online.target
+
+[Service]
+User=atende
+WorkingDirectory=/opt/atende-site
+ExecStart=/opt/atende-site/atende serve --host 127.0.0.1 --porta 8080
+Restart=on-failure
+RestartSec=5
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target

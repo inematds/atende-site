@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block titulo %}Sem resposta{% endblock %}
+{% block corpo %}<h1>Informações ausentes no site <small>últimos {{ dias }} dias</small></h1>
+<p class="sub">Perguntas encaminhadas porque o site não tem a informação (falhas operacionais ficam de fora). Publique a informação no site: na próxima atualização o motor passa a responder.</p>
+<table class="lista"><tr><th>Informação</th><th>Perguntas sem resposta</th><th>Exemplos (anonimizados)</th></tr>
+{% for a in aus %}<tr><td>{{ a.tema }}</td><td>{{ a.perguntas }}</td><td class="texto">{{ a.exemplos|join(' · ') }}</td></tr>{% else %}<tr><td colspan="3" class="vazio">Nada ausente.</td></tr>{% endfor %}</table>{% endblock %}

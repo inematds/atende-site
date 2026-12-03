@@ -1,0 +1,5 @@
+#!/bin/sh
+# atende-site — comandos administrativos (usa o .venv do projeto se existir)
+DIR="$(cd "$(dirname "$0")" && pwd)"
+PY="$DIR/.venv/bin/python"; [ -x "$PY" ] || PY=python3
+cd "$DIR" && exec "$PY" -m app.cli "$@"

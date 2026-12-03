@@ -1,0 +1,7 @@
+<table class="lista"><tr><th>#</th><th>Cliente</th><th>Canal</th><th>Última pergunta</th><th>Estado</th><th>Atualizada</th></tr>
+{% for c in lista %}<tr onclick="location='/admin/conversa/{{ c.id }}'">
+<td>{{ c.id }}</td><td>{{ c.nome or ('Visitante #%03d' % c.id) }}</td><td><span class="tag">{{ 'WhatsApp' if c.canal=='whatsapp' else 'Site' }}</span></td>
+<td class="texto">{{ (c.ultima or '')[:90] }}</td>
+<td><span class="estado e-{{ c.estado }}">{{ {'automatico':'Respondido' if c.ultimo_status=='respondido' else 'IA','aguardando_vendedor':'Aguardando vendedor','assumido':'Humano','atendimento_humano':'Humano','resposta_pendente':'Entrega pendente','encerrado':'Encerrado','falha':'Falha'}[c.estado] }}</span></td>
+<td>{{ c.atualizada_em[5:16].replace('T',' ') }}</td></tr>
+{% else %}<tr><td colspan="6" class="vazio">Nenhuma conversa.</td></tr>{% endfor %}</table>

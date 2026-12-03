@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block auto %}1{% endblock %}{% block titulo %}{{ titulo or 'Conversas' }}{% endblock %}
+{% block corpo %}
+<h1>{{ titulo or 'Conversas' }}</h1>
+<form class="busca" method="get" action="/admin/conversas">
+ <input name="q" value="{{ q }}" placeholder="Pesquisar no histórico (ex.: certificado)">
+ <select name="canal"><option value="">Todos</option><option value="site" {{ 'selected' if canal=='site' }}>Site</option><option value="whatsapp" {{ 'selected' if canal=='whatsapp' }}>WhatsApp</option></select>
+ <select name="estado"><option value="">Todos os estados</option>{% for e in ['automatico','aguardando_vendedor','assumido','atendimento_humano','resposta_pendente','encerrado','falha'] %}<option {{ 'selected' if estado==e }}>{{ e }}</option>{% endfor %}</select>
+ <button>Filtrar</button> <a class="botao sec" href="/admin/exportar.csv">Exportar CSV</a></form>
+{% include "_lista.html" %}{% endblock %}

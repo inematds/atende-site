@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block auto %}1{% endblock %}{% block titulo %}Conversa #{{ c.id }}{% endblock %}
+{% block corpo %}
+<h1>Conversa #{{ c.id }} <span class="tag">{{ 'WhatsApp' if c.canal=='whatsapp' else 'Site' }}</span> <span class="estado e-{{ c.estado }}">{{ c.estado }}</span></h1>
+<p class="sub">{{ c.nome or 'Cliente sem nome' }} {% if c.contato %}· {{ c.contato }}{% endif %} · assunto em contexto: {{ c.produto_contexto or '—' }}</p>
+<div class="chat">
+{% for m in msgs %}
+ <div class="balao b-{{ m.autor }}"><small>{{ {'cliente':'Cliente','ia':'Assistente IA','vendedor':'Vendedor','sistema':'Sistema'}[m.autor] }} · {{ m.criada_em[11:16] }}{% if m.entregue == 0 %} · ⚠ não entregue{% endif %}</small>
+ <p>{{ m.texto }}</p>
+ {% set r = resp.get(m.id) %}{% if r %}
+  <div class="meta">status <b>{{ r.status }}</b>{% if r.motivo %} · motivo: {{ r.motivo }}{% endif %} · verificação: {{ r.verificacao }} · {{ r.latencia_ms }} ms{% if r.cache %} · cache{% endif %}</div>
+  {% for f in r.fontes %}<div class="fonte">📄 <a href="{{ f.url }}" target="_blank" rel="noopener">{{ f.url }}</a><br>“{{ f.evidencia }}” <code>{{ f.bloco_id }}</code></div>{% endfor %}
+  <details class="avaliar"><summary>{% if r.avaliacao %}Avaliada: {{ r.avaliacao.rotulo }}{% else %}Avaliar resposta{% endif %}</summary>
+   <form method="post" action="/admin/avaliar/{{ r.id }}"><input type="hidden" name="csrf" value="{{ csrf }}">
+   <select name="rotulo">{% for rot in rotulos %}<option value="{{ rot }}">{{ {'correta':'Correta','incorreta':'Incorreta','incompleta':'Incompleta','inventada':'Informação inventada','encaminhamento_desnecessario':'Encaminhamento desnecessário','interpretacao':'Problema na interpretação da pergunta','recuperacao':'Problema na recuperação do conteúdo'}[rot] }}</option>{% endfor %}</select>
+   <textarea name="esperada" placeholder="Resposta esperada (opcional)"></textarea><input name="nota" placeholder="Observação"><button>Salvar avaliação</button>
+   <small>A avaliação alimenta a auditoria e a melhoria semanal; não muda a base automaticamente.</small></form></details>
+ {% endif %}</div>
+{% endfor %}</div>
+{% for e in encs %}<div class="cartao enc"><b>Encaminhamento #{{ e.id }}</b> · {{ e.status }} · motivo: {{ e.motivo }}{% if e.vendedor_id %} · vendedor {{ e.vendedor_id }}{% endif %}</div>{% endfor %}
+{% endblock %}

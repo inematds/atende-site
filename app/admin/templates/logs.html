@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block titulo %}Logs{% endblock %}
+{% block corpo %}<h1>Logs</h1><h2>Falhas</h2><table class="lista"><tr><th>Quando</th><th>Tipo</th><th>Componente</th><th>Detalhe</th></tr>
+{% for f in fal %}<tr><td>{{ f.criada_em[5:19].replace('T',' ') }}</td><td><span class="estado e-{{ f.tipo }}">{{ f.tipo }}</span></td><td>{{ f.componente }}</td><td class="texto">{{ f.detalhe }}</td></tr>{% else %}<tr><td colspan="4" class="vazio">Sem falhas.</td></tr>{% endfor %}</table>
+<h2>Fila de saída</h2><table class="lista"><tr><th>#</th><th>Destino</th><th>Status</th><th>Real</th><th>Tentativas</th><th>Erro</th><th>Quando</th></tr>
+{% for s in sai %}<tr><td>{{ s.id }}</td><td>{{ s.destino }}</td><td>{{ s.status }}</td><td>{{ 'sim' if s.real else 'não' }}</td><td>{{ s.tentativas }}</td><td class="texto">{{ s.erro or '' }}</td><td>{{ s.criada_em[5:16].replace('T',' ') }}</td></tr>{% endfor %}</table>{% endblock %}

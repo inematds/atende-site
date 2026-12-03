@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+dados/
+logs/
+*.db
+*.db-wal
+*.db-shm
+.pytest_cache/
+# notas internas da máquina de desenvolvimento
+longrun/
+PROMPT-ORIGINAL.md
+PLANO.md

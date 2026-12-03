@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block titulo %}Base de conhecimento{% endblock %}
+{% block corpo %}<h1>Base de conhecimento <small>{{ total }} blocos ativos</small></h1>
+<form class="busca" method="get"><input name="q" value="{{ q }}" placeholder="Buscar como o motor busca (ex.: quanto custa)"><button>Buscar</button></form>
+{% for b in blocos %}<div class="cartao bloco"><div class="meta"><code>{{ b.id }}</code> · v{{ b.versao }} · <a href="{{ b.url }}" target="_blank" rel="noopener">{{ b.url }}</a>{% if b.pontos %} · pontos {{ b.pontos }}{% endif %}</div>
+<pre>{{ b.texto }}</pre></div>{% else %}<p class="vazio">Base vazia. Rode a atualização em Páginas.</p>{% endfor %}{% endblock %}

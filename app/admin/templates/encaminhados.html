@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block auto %}1{% endblock %}{% block titulo %}Encaminhados{% endblock %}
+{% block corpo %}
+<h1>Encaminhados <form method="post" action="/admin/reenviar-pendentes" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="sec">Reenviar pendentes ao Telegram</button></form></h1>
+<table class="lista"><tr><th>#</th><th>Conversa</th><th>Canal</th><th>Pergunta</th><th>Motivo</th><th>Status</th><th>Vendedor</th><th>Quando</th></tr>
+{% for e in lista %}<tr onclick="location='/admin/conversa/{{ e.conversa_id }}'"><td>{{ e.id }}</td><td>#{{ e.conversa_id }}</td><td>{{ e.canal }}</td><td class="texto">{{ e.pergunta[:80] }}</td><td>{{ e.motivo }}</td>
+<td><span class="estado e-{{ e.status }}">{{ e.status }}</span></td><td>{{ e.vendedor_id or '—' }}</td><td>{{ e.criado_em[5:16].replace('T',' ') }}</td></tr>
+{% else %}<tr><td colspan="8" class="vazio">Nenhum encaminhamento.</td></tr>{% endfor %}</table>{% endblock %}

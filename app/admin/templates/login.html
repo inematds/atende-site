@@ -1,0 +1,7 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrar · atende-site</title><link rel="stylesheet" href="/admin/static/painel.css"></head>
+<body class="login"><form method="post" action="/admin/login" class="cartao">
+<h1>atende<b>-site</b></h1><p>Painel de atendimento</p>
+{% if sem_senha %}<p class="alerta">Defina ADMIN_SENHA no .env para liberar o painel.</p>{% endif %}
+{% if erro %}<p class="alerta">Senha incorreta.</p>{% endif %}
+<input type="password" name="senha" placeholder="Senha" autofocus required><button>Entrar</button></form></body></html>

@@ -1,0 +1,8 @@
+[Unit]
+Description=Backup do banco do atende-site
+
+[Service]
+Type=oneshot
+User=atende
+WorkingDirectory=/opt/atende-site
+ExecStart=/opt/atende-site/atende backup
