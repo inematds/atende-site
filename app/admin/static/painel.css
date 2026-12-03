@@ -10,6 +10,7 @@ h2{font-size:16px;margin:28px 0 10px}.sub{color:var(--fraco);margin-top:-6px}
 .modo{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;letter-spacing:.05em}
 .modo-teste{background:#334155;color:#cbd5e1}.modo-homologacao{background:#854d0e;color:#fde68a}.modo-producao{background:#166534;color:#bbf7d0}
 main{flex:1;padding:28px 34px;max-width:1300px}
+.kpis+.sub{margin-top:14px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .kpis div{background:var(--painel);border:1px solid var(--linha);border-radius:12px;padding:14px}.kpis small{color:var(--fraco)}.kpis b{display:block;font-size:30px;margin-top:4px}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:900px){.duas{grid-template-columns:1fr}body{flex-direction:column}.menu{width:auto;height:auto;position:static}}

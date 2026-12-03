@@ -18,7 +18,7 @@ coleta:
   pdfs: false
   javascript: false                      # Playwright só quando necessário (não instalado por padrão)
   permitir_rede_local: true              # demonstração local
-  user_agent: "atende-site/0.1 (+coletor)"
+  user_agent: "atende-site/0.1.1 (+coletor)"
 
 conhecimento:
   bloco_min_tokens: 300

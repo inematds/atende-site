@@ -1,15 +1,29 @@
 # atende-site
 
+[![atende-site](guia/assets/banner.jpg)](https://inematds.github.io/atende-site/guia/)
+
 **🇧🇷 Português · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## O que é
 
 Seu cliente pergunta no chat do site ou no WhatsApp e recebe a resposta na hora, **tirada só do que está escrito no seu site**, com o link da página que prova. Quando o site não tem a resposta, o atende-site não inventa: passa a dúvida para o grupo dos vendedores no Telegram, e a resposta do vendedor volta para o cliente no mesmo canal. Um painel mostra as conversas, o que faltou no site e deixa você avaliar cada resposta antes de soltar o atendimento sozinho. Roda no seu servidor (Python, SQLite, Docker opcional); a IA é qualquer CLI de assinatura, como `claude -p`.
 
-📖 Guia: **https://inematds.github.io/atende-site/guia/**
+📖 Guia: **https://inematds.github.io/atende-site/guia/** · 🛠️ Construir do zero: [PLAYBOOK.md](PLAYBOOK.md)
 <!-- VIDEO: entra aqui o link do vídeo explicativo -->
 
-## O que faz
+## Comece por aqui (sem programar)
+
+Abra o Claude Code ou o Codex numa pasta vazia e cole este pedido. A IA instala, testa com o seu site em modo teste e mostra o resultado antes de ligar qualquer coisa:
+
+```text
+Leia o repositório https://github.com/inematds/atende-site (o README, o PLAYBOOK.md e a pasta docs). Me pergunte o endereço do site da minha empresa e se quero testar só no meu computador ou numa VPS. Instale numa pasta nova, rode os testes e me mostre o resultado. Depois colete o meu site em modo teste (nada é enviado a cliente nenhum), faça 10 perguntas que um cliente meu faria e me mostre, em linguagem simples, o que ele respondeu, com a página de cada resposta, e o que ele mandaria para o vendedor por falta de informação no site. Não ligue WhatsApp, Telegram nem o modo produção, e não mude nada no meu site, antes do meu sim.
+```
+
+---
+
+## Instalação técnica
+
+### O que faz
 
 - **Lê o site sozinho** a cada 60 minutos (sitemap, links internos, `robots.txt`), guarda o texto original e as versões, e só reprocessa o que mudou. Página fora do ar por um momento não some da base; página apagada (404/410) sai.
 - **Responde só com fonte.** A IA devolve um JSON com a resposta e o trecho exato de cada fonte. O código confere: a fonte existe, foi recuperada agora, está vigente, o trecho está no texto da página e todo número citado aparece nela. Depois um segundo modelo confere de novo. Reprovou → vai para o humano.
@@ -21,7 +35,7 @@ Seu cliente pergunta no chat do site ou no WhatsApp e recebe a resposta na hora,
 - **Relatórios:** perguntas mais frequentes e **informações ausentes no site** — o que publicar para o atendimento resolver sozinho.
 - **Três modos:** TESTE (nada sai), HOMOLOGAÇÃO (número e chat de teste), PRODUÇÃO (só com a aprovação AL4 registrada).
 
-## O processo, do início ao fim
+### O processo, do início ao fim
 
 | # | Passo | Comando | Quem |
 |---|---|---|---|
@@ -38,7 +52,7 @@ Seu cliente pergunta no chat do site ou no WhatsApp e recebe a resposta na hora,
 | 11 | Aprovar e ir para produção | painel → Configurações → Registrar AL4 → modo `producao` | 🧠 você |
 | 12 | Rotina | atualização do site a cada 60 min, fila de envio, reenvio ao Telegram, backup diário | ⚙️ serviço/timer |
 
-## Instalar numa VPS limpa
+### Instalar numa VPS limpa
 
 ```bash
 git clone https://github.com/inematds/atende-site.git && cd atende-site
@@ -50,7 +64,7 @@ curl -s 127.0.0.1:8080/pronto              # depois da primeira coleta: {"pronto
 
 Publique por um proxy HTTPS (Nginx/Caddy) apontando para `127.0.0.1:8080`, incluindo `/api/`, `/widget/`, `/webhook/` e `/admin`. Sem Docker: `services/atende-site.service` (systemd) e `services/atende-site-backup.timer`. Detalhes: [docs/INSTALACAO.md](docs/INSTALACAO.md).
 
-## Operação
+### Operação
 
 | Quero… | Como |
 |---|---|
@@ -66,11 +80,11 @@ Publique por um proxy HTTPS (Nginx/Caddy) apontando para `127.0.0.1:8080`, inclu
 | Backup / restaurar | `./atende backup` · `./atende restaurar <arquivo>` (com o serviço parado) |
 | Relatórios | `./atende auditoria` (diário) · `./atende semanal` (propostas) |
 
-## Documentação
+### Documentação
 
 [Especificação](docs/ESPECIFICACAO.md) · [Instalação](docs/INSTALACAO.md) · [WhatsApp](docs/WHATSAPP.md) · [Telegram](docs/TELEGRAM.md) · [Segurança e LGPD](docs/SEGURANCA.md) · [Monitoramento](docs/MONITORAMENTO.md) · [Avaliação medida](docs/AVALIACAO.md) · [Playbook](PLAYBOOK.md)
 
-## Limites desta versão
+### Limites desta versão
 
 - WhatsApp só texto (áudio, imagem e documento recebem aviso de limitação).
 - Banco SQLite: bom para um site e algumas centenas de conversas por dia. Volume maior → Postgres + pgvector.

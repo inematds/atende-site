@@ -31,8 +31,9 @@
     var b = el('div', 'as-msg as-' + m.autor);
     var r = rotulo(m.autor); if (r) b.appendChild(el('small', null, r));
     b.appendChild(el('p', null, m.texto));
+    var urls = {};
     (fontes || []).forEach(function (f) {
-      if (!/^https?:\/\//.test(f.url)) return;
+      if (!/^https?:\/\//.test(f.url) || urls[f.url]) return; urls[f.url] = 1;   // uma linha por página
       var a = el('a', 'as-fonte', 'Fonte: ' + f.url.replace(/^https?:\/\//, '')); a.href = f.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; b.appendChild(a);
     });
     lista.appendChild(b); lista.scrollTop = lista.scrollHeight;

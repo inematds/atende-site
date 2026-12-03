@@ -39,6 +39,7 @@ def test_paginas_do_painel_abrem(kit):
         r = cli.get(rota)
         assert r.status_code == 200, (rota, r.text[:300])
     assert "estacionamento" in cli.get("/admin/conversas?q=estacionamento").text
+    assert "Nenhuma conversa" not in cli.get("/admin").text          # visão geral lista as recentes
     assert "python.html" in cli.get("/admin/conversa/1").text   # fonte visível
     csv = cli.get("/admin/exportar.csv")
     assert csv.status_code == 200 and csv.text.startswith("conversa_id,canal")

@@ -253,6 +253,8 @@ class Atendimento:
 
     def reenviar_pendentes(self) -> int:
         """Encaminhamentos que não chegaram ao Telegram (fila persistida, §18)."""
+        if isinstance(self.notif, SemNotificador):
+            return 0          # Telegram desligado: a falha já foi registrada uma vez; não repetir a cada minuto
         n = 0
         for enc in self.b.todos("SELECT * FROM encaminhamentos WHERE status='pendente'"):
             if self.notificar(enc):

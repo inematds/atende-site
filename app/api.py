@@ -267,7 +267,7 @@ def criar_app(servico: Servico | None = None, tarefas: bool = True) -> FastAPI:
     def visao(request: Request, dias: int = 1):
         _exigir(request)
         return tela(request, "visao.html", i=auditoria.indicadores(s.banco, dias), dias=dias, freq=auditoria.frequentes(s.banco, 7)[:8],
-                    aus=auditoria.ausentes(s.banco, 7)[:8], recentes=_lista_conversas(s, "", "", "", 8))
+                    aus=auditoria.ausentes(s.banco, 7)[:8], lista=_lista_conversas(s, "", "", "", 8))
 
     @app.get("/admin/conversas", response_class=HTMLResponse)
     def conversas(request: Request, q: str = "", canal: str = "", estado: str = ""):

@@ -1,6 +1,6 @@
 [project]
 name = "atende-site"
-version = "0.1.0"
+version = "0.1.1"
 description = "Atendimento ao cliente pelo site e WhatsApp, respondendo só com o conteúdo do site e passando o resto a vendedores no Telegram."
 requires-python = ">=3.11"
 license = { text = "MIT" }
