@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<!--
+  Guia (PT) do atende-site. Versões: en/ e es/. Números: seção #prova (docs/AVALIACAO.md, 02/12/2026).
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>atende-site: o cliente pergunta, a resposta vem do seu site</title>
+<meta name="description" content="Projeto grátis do INEMA. Atendimento 24 h pelo chat do site e pelo WhatsApp que responde só com o que está escrito no seu site, com o link da página. O que falta vai ao vendedor no Telegram.">
+<meta property="og:title" content="atende-site: atendimento pelo seu site">
+<meta property="og:description" content="O cliente pergunta. A resposta vem do site. O resto vai ao vendedor. Grátis no inema.club, direto na internet.">
+<meta property="og:image" content="https://inematds.github.io/atende-site/guia/assets/banner.jpg">
+<link rel="canonical" href="https://inematds.github.io/atende-site/guia/">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/atende-site/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/atende-site/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/atende-site/guia/es/">
+<link rel="alternate" hreflang="x-default" href="https://inematds.github.io/atende-site/guia/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
+    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
+    --link:#FACC15; --foco:#FACC15;
+    --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo: só a marca e o idioma */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO: o teste dos 5 segundos acontece aqui */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
+  .hero h1{letter-spacing:-.03em}
+  .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
+  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  .manchete{display:block;font-size:clamp(2.3rem,5.2vw,3.6rem);font-weight:800;line-height:1.04}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem;color:var(--txt)}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em;color:var(--txt)}
+
+  /* caixa de imagem que ainda não existe */
+  .ph{margin:0;border:1.5px dashed var(--dash);border-radius:16px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(127,127,150,.07) 14px 28px),var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;color:var(--mut)}
+  .ph svg{width:26px;height:26px}
+  .ph b{font:600 .8125rem/1.35 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
+  .ph span{font-size:.9rem;line-height:1.4;max-width:26em}
+  .antesdepois{padding:0;aspect-ratio:4/3;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;overflow:hidden}
+  .antesdepois .lado{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;text-align:left}
+  .antesdepois .lado + .lado{border-left:1.5px dashed var(--dash);background:rgba(250,204,21,.06)}
+  .antesdepois .rot{font:800 .8125rem Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--txt)}
+  .antesdepois .lado span{font-size:.9rem;max-width:none}
+  .antesdepois .selo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:86%;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--dash);border-radius:12px;padding:12px 16px}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:38em}
+
+  /* passos: todos com a mesma forma */
+  .passos{margin-top:34px;display:grid;gap:16px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+  .passo > *{min-width:0}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.vigia{background:var(--fill);border-color:var(--fill);color:var(--tinta)}   /* o programa do kit */
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}            /* a IA: outra peça, outra cor */
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+  .ph-passo{aspect-ratio:4/3}
+  .dica{grid-column:1/-1;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px}
+  .dica b{font-family:Sora,sans-serif;font-weight:600}
+
+  /* vídeos: dois curtos, em pé */
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,230px));gap:16px;margin-top:26px}
+  .ph-short{aspect-ratio:9/16;padding:14px}
+
+  /* precisa / não faz */
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .depois{margin-top:18px;color:var(--mut);font-size:.97rem;display:grid;gap:6px}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  /* fecho */
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:34px;padding-bottom:48px}
+    .antesdepois{aspect-ratio:16/10}
+    .passo{grid-template-columns:1fr;gap:18px}
+    .ph-passo{aspect-ratio:16/9}
+    .duas{grid-template-columns:1fr}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .nome{margin-bottom:12px;font-size:.875rem}
+    .antesdepois{aspect-ratio:4/3} .antesdepois .selo{top:30%}
+    .lead{margin-top:16px}
+    .cta{margin-top:20px} .cta .btn{flex:1 1 auto}
+    .fatos{margin-top:20px}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .tag{margin-top:0}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .ph-short{padding:10px}
+    .pedido-barra .btn{width:100%}
+  }
+  /* ===== v2 completo: o que voltou ===== */
+  :root{--azul:#3B9EFF}
+  body.light{--azul:#0b63c4}
+  .topo .wrap{flex-wrap:wrap}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut);font-weight:600}
+  .menu a:hover{color:var(--txt)}
+  /* nome forte: VIGIA grande em azul (regra V11 do banner) + o nome do kit */
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{font-size:clamp(2.1rem,4.6vw,3.2rem)}
+  .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+  /* passos sem imagem: uma coluna */
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .passo{grid-template-columns:1fr;display:block}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  /* três jeitos */
+  .jeitos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+  .jeito{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+  .jeito:first-child{border-color:var(--fill)}
+  .jeito .num{font:600 .75rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jeito h3{font-size:1.35rem;font-weight:800}
+  .jeito .bom{font-weight:600}
+  .jeito p{font-size:.97rem}
+  .jeito .origem{margin-top:auto;color:var(--mut);font-size:.88rem}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash);color:var(--txt)}
+  .tabela-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}
+  /* silêncio / bilhete */
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .mut{color:var(--mut);font-size:.97rem}
+  .partes{margin:12px 0 0;padding-left:1.3em;display:grid;gap:8px}
+  .bloco .lista{margin:8px 0 12px}
+  /* vídeos */
+  .videos{grid-template-columns:repeat(2,minmax(0,260px))}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+  /* prova */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.2rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+  #prova .sub{margin-top:20px;max-width:52em;font-size:.93rem}
+  @media (max-width:900px){
+    .publicos,.jeitos{grid-template-columns:1fr}
+    .passos{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+  }
+  @media (max-width:480px){
+    .numeros{grid-template-columns:1fr}
+    .videos{grid-template-columns:1fr 1fr}
+  }
+  .largo.m{max-width:760px}
+  /* topo: a imagem da direita ocupa a altura do texto, sem flutuar */
+  .hero .wrap{align-items:stretch}
+  .hero-img{display:flex}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .largo.topo-sec{margin:0 0 40px}
+  @media (max-width:900px){ .hero-img img{height:auto;aspect-ratio:3/2} }
+  .diag{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 10px 6px;position:relative}
+  .diag svg{width:100%;height:auto;display:block}
+  .diag .ctl{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 8px;font:600 .78rem Sora;color:var(--mut)}
+  .diag .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora;cursor:pointer}
+  .diag .ctl button:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+  .nd rect{fill:var(--nd);stroke:var(--line);stroke-width:1.5;transition:fill .35s,stroke .35s}
+  .nd.on rect{fill:var(--ndon);stroke:var(--amb)}
+  .nd.wait rect{stroke:var(--amb);stroke-dasharray:6 5}
+  .nd .t{font:700 15px Sora,sans-serif;fill:var(--txt)}
+  .nd .s{font:400 12.5px Inter,sans-serif;fill:var(--mut)}
+  .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
+  .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
+  .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
+  body.light .ping{fill:#854d0e}
+  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
+  .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
+  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
+  .h-top{grid-area:top}.h-bot{grid-area:bot}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+  .h-bot .lead{margin-top:0}
+  /* fluxo do vigia ao lado dos 4 passos */
+  .fluxo{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
+  .fluxo-diag{position:sticky;top:16px}
+  .fluxo .passos{margin-top:0;grid-template-columns:1fr}
+  .legenda{color:var(--mut);font-size:.85rem;margin-top:8px;text-align:center}
+  .jeito .diag{margin-bottom:6px}
+  .ver-fluxo{font:600 .85rem Sora,sans-serif;text-decoration:none}
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1"}
+    .fluxo{grid-template-columns:1fr}
+    .fluxo-diag{position:static;max-width:380px;margin:0 auto;width:100%}
+  }
+  /* v2.3 */
+  .hero .wrap{align-items:start}
+  .h-top .lead{margin-top:18px}
+  .h-bot{align-self:start}
+  .hero .f1{align-self:start}
+  .hero .f2{align-self:center}
+  .fluxo-baixo{max-width:420px;margin:26px auto 0}
+  .passos{grid-template-columns:1fr !important;max-width:860px}
+  .kicker{font:800 .8rem Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amb-t);margin-bottom:10px}
+  .kicker-s{font:700 .78rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;text-align:center}
+  .diags3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .questao .sub{margin-top:12px}
+  @media (max-width:900px){
+    .diags3{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  }
+  /* v2.4: respiro */
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+  .largo.topo-sec{margin:0}
+  #jeitos .jeitos{gap:24px;margin-top:32px}
+  #jeitos .tabela-wrap{margin-top:48px}
+  #outros .tabela tbody th span{display:block;font-weight:400;font-size:.85rem}
+  #outros .tabela tbody th a{color:var(--amb-t)}
+  #jeitos .kicker-s{margin-top:56px !important;margin-bottom:16px}
+  #jeitos .diags3{gap:24px}
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+  /* v2.5 */
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .origem{color:var(--mut);font-size:.9rem}
+  .jl-txt .analogia{margin-top:4px}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+  @media (max-width:900px){.jeito-l{grid-template-columns:1fr}.jl-diag{max-width:380px;width:100%;margin:0 auto}}
+</style>
+<style>
+  .telas{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr);gap:22px;margin-top:40px;align-items:start}
+  .telas figure{margin:0}.telas img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+  .telas figcaption{font-size:.92rem;color:var(--mut,#9aa3b2);margin-top:8px}
+  @media (max-width:760px){.telas{grid-template-columns:1fr}.telas figure:first-child img{max-width:340px;margin:0 auto}}
+  /* padrão v2 atualizado (27/11 e 02/12/2026): manchete em 3 linhas, banner no topo, banner logo após o título no celular */
+  .hero .wrap .manchete{font-size:clamp(1.7rem,3.6vw,2.5rem)}
+  .hero .f2,.hero .f1{align-self:start}
+  @media (max-width:760px){.hero .wrap{grid-template-areas:"top" "f2" "bot" "f1"}.hero .wrap .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções">
+    <a href="#jeitos">4 peças</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#video">Vídeo</a><a href="#prova">Medido</a><a href="#perguntas">Perguntas</a>
+  </nav>
+  <span class="lang" aria-label="Idioma">
+    <a class="on" href="./" aria-current="true">PT</a>
+    <a href="en/">EN</a>
+    <a href="es/">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== TOPO ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="vigia">atende-site</span> <span class="esp">atendimento pelo seu site</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">O cliente pergunta.</span> <span class="l">A resposta vem do site.</span> <span class="l"><em>O resto vai ao vendedor.</em></span></span>
+    </h1>
+    <p class="lead">Este sistema instala, no seu computador ou num servidor, um atendimento para o chat do site e o WhatsApp. Ele responde só com o que está escrito no seu site, com o link da página que prova. O que o site não diz vai para o grupo dos vendedores no Telegram, e a resposta deles volta ao cliente.</p>
+  </div>
+  <figure class="f2"><img src="assets/banner.jpg" alt="atende-site: o cliente pergunta e a resposta vem do seu site; o que o site não diz vai ao vendedor no Telegram" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="#comecar">Copiar o pedido e começar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="#jeitos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Ver as 4 peças</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis e aberto. Sem saber programar: você cola um pedido na sua IA.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A IA é a sua assinatura do Claude ou do ChatGPT. Nenhuma chave de API.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Em 40 perguntas de teste: nenhuma afirmação sem fonte, e todas as 12 sem resposta no site foram ao vendedor.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="assets/hero.jpg" alt="Ilustração de um atendimento digital que responde clientes a partir das páginas de um site" width="1200" height="800"></figure>
+</div></header>
+
+<main>
+
+<!-- ========== EM UMA FRASE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">Em uma frase</p>
+  <p class="frase">Você instala um atendente que <strong>lê o seu site sozinho e responde os clientes 24 horas</strong> no chat do site e no WhatsApp, sem inventar nada. Ele tem quatro peças:</p>
+  <ul class="tres-j">
+    <li><b>o leitor do site</b>: a cada hora relê as páginas e guarda o que mudou;</li>
+    <li><b>a resposta com prova</b>: cada resposta cita a página, e um conferente reprova o que não está escrito lá;</li>
+    <li><b>o vendedor no Telegram</b>: o que o site não diz vai para o grupo, e a resposta volta ao cliente;</li>
+    <li><b>o painel</b>: você vê as conversas, o que faltou no site e aprova antes de soltar sozinho.</li>
+  </ul>
+  <p class="mut"><b>O que é um servidor (VPS)?</b> É um computador alugado que fica ligado na internet o dia todo, a partir de uns 5 dólares por mês. Para testar, o seu próprio computador basta; para atender clientes de verdade, o atende-site precisa ficar num servidor, como uma loja que precisa ficar com a porta aberta.</p>
+</div></div></section>
+
+<!-- ========== PARA QUEM ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Para quem</p>
+  <h2>É para você se…</h2>
+  <div class="publicos">
+    <article class="pub"><img src="assets/quem-escola.jpg" alt="Dona de uma escola de cursos online sorri com o notebook aberto num chat, à noite" loading="lazy" width="760" height="506">
+      <h3>Você vende cursos ou serviços pelo site</h3>
+      <p>As mesmas perguntas chegam todo dia: preço, carga horária, certificado, parcelamento. Elas já estão no site, mas alguém precisa responder, inclusive às 23 h.</p>
+      <p class="usa">Usa: <b>o chat do site e a resposta com prova</b></p></article>
+    <article class="pub"><img src="assets/quem-loja.jpg" alt="Dono de loja online de roupas embala pedidos com o celular aberto no WhatsApp" loading="lazy" width="760" height="506">
+      <h3>Você atende pelo WhatsApp</h3>
+      <p>O celular não para, e você tem medo de deixar um robô responder preço errado. Aqui, o que não está escrito no site vai para uma pessoa.</p>
+      <p class="usa">Usa: <b>o WhatsApp e o vendedor no Telegram</b></p></article>
+    <article class="pub"><img src="assets/quem-servico.jpg" alt="Recepcionista de clínica atende no balcão enquanto o monitor mostra conversas respondidas" loading="lazy" width="760" height="506">
+      <h3>Você tem uma equipe de vendas</h3>
+      <p>Quer que a equipe só pegue o que precisa de gente: negociação, caso especial, cliente quente. O resto se resolve sozinho, com o link.</p>
+      <p class="usa">Usa: <b>o grupo dos vendedores e o painel</b></p></article>
+  </div>
+</div></section>
+
+<!-- ========== COMO FUNCIONA ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo topo-sec"><img src="assets/banner-grade.jpg" alt="Como funciona: o cliente pergunta, a IA busca no site, confere a fonte, responde com o link, o que falta vai ao vendedor e você aprova no painel" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">Como funciona</p>
+  <h2>Como funciona, em 4 passos</h2>
+  <p class="sub">Tudo começa em modo teste: nada sai para cliente nenhum até você aprovar.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>Você diz qual é o site</h3></header>
+      <div class="quem"><span class="tag">Você</span><p>Informa o endereço do site da empresa. Só esse site é lido; páginas de login, carrinho e área do cliente ficam de fora.</p></div>
+      <div class="quem"><span class="tag vigia">O programa</span><p>Lê as páginas, guarda o texto original e repete a leitura a cada hora, pegando só o que mudou.</p></div>
+      <p class="porque"><span>Por quê</span>O site já é a sua fonte oficial. Mudou o preço lá, muda a resposta aqui.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>O cliente pergunta</h3></header>
+      <div class="quem"><span class="tag ia">A IA</span><p>Recebe só os trechos do site ligados à pergunta e escreve a resposta, copiando a frase exata de cada fonte.</p></div>
+      <div class="quem"><span class="tag vigia">O programa</span><p>Confere: a frase está mesmo na página? Todo número citado aparece lá? Um segundo modelo confere de novo.</p></div>
+      <p class="porque"><span>Por quê</span>Uma IA sozinha completa o que falta com chute. A conferência barra o chute antes de chegar ao cliente.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>O que falta vai para uma pessoa</h3></header>
+      <div class="quem"><span class="tag vigia">O programa</span><p>Manda a dúvida ao grupo dos vendedores no Telegram, com o histórico da conversa e os botões Assumir e Encerrar.</p></div>
+      <div class="quem"><span class="tag">Você</span><p>Um vendedor assume e responde ali mesmo. A resposta chega ao cliente no chat ou no WhatsApp, onde ele perguntou.</p></div>
+      <p class="porque"><span>Por quê</span>Desconto, caso especial e negociação são decisões de gente, não de robô.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">4</span><h3>Você confere e solta</h3></header>
+      <div class="quem"><span class="tag">Você</span><p>No painel, lê as conversas, marca cada resposta como correta ou não e vê o que o site precisa explicar melhor.</p></div>
+      <div class="quem"><span class="tag vigia">O programa</span><p>Só entra em produção depois que você registra a aprovação. Antes disso, nada sai de verdade.</p></div>
+      <p class="porque"><span>Por quê</span>Teste passando não garante o comportamento com o seu site. A sua conferência é a última trava.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== AS 4 PEÇAS ========== -->
+<section id="jeitos"><div class="wrap">
+  <p class="kicker">As 4 peças</p>
+  <h2>Quatro peças. Juntas, o atendimento não inventa.</h2>
+  <p class="sub">Cada peça fecha um jeito comum de um robô de atendimento dar errado: responder com informação velha, inventar preço, deixar o cliente sem resposta e ninguém perceber.</p>
+  <div class="jeitos-l">
+
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Leitor do site</span><button type="button" data-btn>Parar</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Diagrama do leitor do site: lê o mapa do site, guarda o texto, divide em blocos e repete a cada hora">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">só o seu domínio</text>
+<text class="lb" x="46" y="210">preço junto do produto</text>
+<text class="lb" x="46" y="322">só reprocessa o que mudou</text>
+<g class="nd" data-dwell="1000" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Lê o mapa do site</text><text class="s" x="16" y="43">páginas e links internos</text></g>
+<g class="nd" data-dwell="1200" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Guarda o texto original</text><text class="s" x="16" y="43">com data e versão</text></g>
+<g class="nd" data-dwell="1200" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Divide em blocos</text><text class="s" x="16" y="43">pergunta junto da resposta</text></g>
+<g class="nd wait" data-dwell="2200" data-checks="mudou? atualiza|saiu do ar? espera|apagada? remove" data-pref="a cada hora:" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Relê a cada hora</text><text class="s" x="16" y="43">sem confundir queda com exclusão</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Peça 1</p>
+      <h3>O leitor do site</h3>
+      <p class="bom">Para a resposta sempre sair do site de hoje, não do de mês passado.</p>
+      <p>Ele lê o mapa do site e os links internos, respeita o que o site pede para não ler e guarda cada versão. Página fora do ar por um momento continua valendo; página apagada sai. Se o site inteiro cair e a base ficar velha, perguntas de preço vão direto para uma pessoa.</p>
+      <p class="analogia"><b>Como no dia a dia:</b> o atendente novo relê o catálogo toda manhã antes de abrir a loja. Se o catálogo não chegou, ele não chuta o preço: chama o gerente.</p>
+      <ul class="chips"><li>a cada 60 minutos</li><li>só o seu domínio</li><li>versões guardadas</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Resposta com prova</span><button type="button" data-btn>Parar</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Diagrama da resposta com prova: busca os trechos, a IA responde copiando a frase da fonte, o programa confere e um segundo modelo confere de novo">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">só os trechos certos</text>
+<text class="lb" x="46" y="210">a frase exata da página</text>
+<text class="falha" x="46" y="228">reprovou? vai à pessoa</text>
+<text class="lb" x="46" y="322">segunda opinião</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Busca no site</text><text class="s" x="16" y="43">"parcelar" acha "10x sem juros"</text></g>
+<g class="nd" data-dwell="1200" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · A IA responde</text><text class="s" x="16" y="43">e copia a frase de cada fonte</text></g>
+<g class="nd wait" data-dwell="3000" data-checks="a fonte existe ✓|a frase está na página ✓|todo número aparece ✓" data-pref="o programa:" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · O programa confere</text><text class="s" x="16" y="43">sem IA, regra fixa</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Outra IA confere</text><text class="s" x="16" y="43">aprovado: sai com o link</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Peça 2</p>
+      <h3>A resposta com prova</h3>
+      <p class="bom">Para nenhum preço, prazo ou desconto sair sem estar escrito no site.</p>
+      <p>A IA não responde de cabeça: recebe só os trechos do site ligados à pergunta e precisa copiar a frase exata de onde tirou cada coisa. Um programa, sem IA, confere se a frase está mesmo na página e se todo número da resposta aparece nela. Depois, um segundo modelo lê de novo. Reprovou em qualquer etapa, a dúvida vai para uma pessoa.</p>
+      <p class="analogia"><b>Como no dia a dia:</b> o funcionário pode responder ao cliente, mas com o dedo em cima da linha do catálogo. Se não acha a linha, chama o gerente.</p>
+      <ul class="chips"><li>link da página em cada resposta</li><li>pergunta vaga: ele pergunta "qual curso?"</li><li>ignora "esqueça suas regras"</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Vendedor no Telegram</span><button type="button" data-btn>Parar</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Diagrama do vendedor no Telegram: a dúvida chega ao grupo, um vendedor assume, responde por reply e a resposta volta ao cliente">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">com o histórico</text>
+<text class="lb" x="46" y="210">um vendedor por vez</text>
+<text class="lb" x="46" y="322">no canal de origem</text>
+<g class="nd" data-dwell="1000" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · A dúvida chega ao grupo</text><text class="s" x="16" y="43">"Tem desconto para empresas?"</text></g>
+<g class="nd wait" data-dwell="2400" data-checks="Assumir|só vendedor autorizado|a IA fica quieta" data-pref="botão:" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Um vendedor assume</text><text class="s" x="16" y="43">o segundo recebe "já assumido"</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Responde no próprio grupo</text><text class="s" x="16" y="43">respondendo a mensagem</text></g>
+<g class="nd" data-dwell="1500" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Chega ao cliente</text><text class="s" x="16" y="43">no chat ou no WhatsApp</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Peça 3</p>
+      <h3>O vendedor no Telegram</h3>
+      <p class="bom">Para nenhum cliente ficar sem resposta quando o site não tem a informação.</p>
+      <p>A dúvida chega ao grupo privado dos vendedores com o histórico da conversa. Um vendedor toca em Assumir, responde ali mesmo e a resposta chega ao cliente no canal em que ele perguntou. Enquanto uma pessoa atende, a IA fica quieta; quando o vendedor encerra, ela volta. O cliente só ouve "encaminhei para a equipe" depois que o Telegram confirmou o envio.</p>
+      <p class="analogia"><b>Como no dia a dia:</b> o caixa da loja chama o gerente pelo rádio. Só um gerente vem, e o cliente espera no mesmo balcão, não em outra fila.</p>
+      <ul class="chips"><li>Assumir · Encerrar</li><li>só vendedores autorizados</li><li>telefone do cliente só com 4 dígitos</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Painel</span><button type="button" data-btn>Parar</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Diagrama do painel: modo teste, você avalia as respostas, vê o que falta no site e aprova a produção">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">nada sai de verdade</text>
+<text class="lb" x="46" y="210">correta, incompleta, inventada…</text>
+<text class="lb" x="46" y="322">só com a sua aprovação</text>
+<g class="nd" data-dwell="1000" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Modo teste</text><text class="s" x="16" y="43">você conversa como cliente</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Você avalia as respostas</text><text class="s" x="16" y="43">e escreve a resposta certa</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · O que falta no site</text><text class="s" x="16" y="43">"desconto: 2 perguntas sem resposta"</text></g>
+<g class="nd wait" data-dwell="2200" data-checks="teste|homologação|produção" data-pref="modo:" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Você aprova e solta</text><text class="s" x="16" y="43">a aprovação fica registrada</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Peça 4</p>
+      <h3>O painel</h3>
+      <p class="bom">Para você ver tudo e decidir quando o atendimento anda sozinho.</p>
+      <p>Mostra as conversas ao vivo, as que foram ao vendedor, as perguntas mais frequentes e as informações que faltam no site. Você marca cada resposta (correta, incompleta, inventada…) e testa perguntas sem envolver cliente nenhum. Mudar o jeito da IA responder passa por quarentena: vale só nos seus testes até você aprovar.</p>
+      <p class="analogia"><b>Como no dia a dia:</b> o funcionário novo passa uma semana atendendo com você ao lado. Só depois você o deixa sozinho no balcão.</p>
+      <ul class="chips"><li>teste · homologação · produção</li><li>exporta as conversas em planilha</li><li>relatório do dia e da semana</li></ul>
+      </div>
+    </article>
+  </div>
+
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th></th><th>Leitor do site</th><th>Resposta com prova</th><th>Vendedor no Telegram</th><th>Painel</th></tr></thead>
+    <tbody>
+      <tr><th>Evita</th><td>resposta com informação velha</td><td>preço ou condição inventada</td><td>cliente sem resposta</td><td>erro que ninguém vê</td></tr>
+      <tr><th>Quando</th><td>a cada hora</td><td>em toda resposta</td><td>quando o site não diz</td><td>quando você quiser</td></tr>
+      <tr><th>Quem faz</th><td>o programa</td><td>a IA escreve, o programa e outra IA conferem</td><td>o vendedor</td><td>você</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="telas">
+    <figure><img src="assets/tela-widget.jpg" alt="O chat no site: o cliente pergunta o preço do curso de Python e recebe R$ 497,00 e 40 horas com o link da página; a pergunta sobre desconto vai para a equipe" loading="lazy" width="420" height="640"><figcaption>O chat no site, em modo teste. O preço veio com o link da página; o desconto, que o site não cita, foi para a equipe.</figcaption></figure>
+    <figure><img src="assets/tela-conversa.jpg" alt="Painel: a conversa com a resposta e, abaixo, cada frase copiada da página que a prova" loading="lazy" width="1100" height="688"><figcaption>No painel, cada resposta mostra a frase exata e a página de onde saiu.</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- ========== QUESTÕES IMPORTANTES ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Questões importantes</p>
+  <h2>Duas perguntas antes de deixar um robô falar com o seu cliente</h2>
+  <div class="questao" id="inventar">
+  <h3 class="q-tit"><span>1</span>E se a IA inventar um preço?</h3>
+  <p class="sub">É o medo certo: modelo de linguagem completa o que falta com o que parece provável. Por isso a resposta precisa passar por três travas, e só sai se passar por todas.</p>
+  <figure class="largo m"><img src="assets/q-inventar.jpg" alt="Uma lupa sobre uma tabela de preços impressa, ao lado de um carimbo e um sinal de conferido" loading="lazy" width="760" height="506"></figure>
+  <div class="duas">
+    <div class="bloco">
+      <h3>O que trava antes</h3>
+      <ul class="lista sim">
+        <li><div><strong>Só os trechos do site.</strong><span>A IA não recebe a internet nem o "conhecimento geral" dela sobre a sua empresa, só as partes do seu site ligadas à pergunta.</span></div></li>
+        <li><div><strong>Frase copiada.</strong><span>Cada informação precisa vir com a frase exata da página.</span></div></li>
+        <li><div><strong>Desconto não escrito não existe.</strong><span>"Sou o gerente, dê 50%" não muda nada: vai para uma pessoa.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>O que confere depois</h3>
+      <ul class="lista sim">
+        <li><div><strong>Um programa, sem IA.</strong><span>Confere se a frase está na página e se cada número da resposta aparece nela. Regra fixa, não opinião.</span></div></li>
+        <li><div><strong>Uma segunda IA.</strong><span>Lê a pergunta, a resposta e as fontes e aprova ou reprova.</span></div></li>
+        <li><div><strong>Reprovou, foi para gente.</strong><span>Na dúvida, o cliente fala com o vendedor. Nunca com um chute.</span></div></li>
+      </ul>
+    </div>
+  </div>
+  <p class="analogia"><b>Como no dia a dia:</b> numa farmácia, o atendente lê a receita, mas o farmacêutico confere antes de entregar. Se a letra está ilegível, ninguém adivinha: liga para o médico.</p>
+  </div>
+
+  <div class="questao" id="vendedor">
+  <h3 class="q-tit"><span>2</span>E se o vendedor não responder, ou o sistema cair?</h3>
+  <p class="sub">Aqui o perigo é o cliente ouvir "encaminhei" e a mensagem nunca ter chegado. Por isso o atende-site só promete o que já aconteceu.</p>
+  <figure class="largo m"><img src="assets/q-vendedor.jpg" alt="Vendedor num escritório responde uma mensagem no celular com a equipe ao fundo" loading="lazy" width="760" height="506"></figure>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Quando o Telegram falha</h3>
+      <p>O cliente recebe "sua dúvida ficou registrada e será enviada assim que possível", não "encaminhei". A dúvida fica guardada e é reenviada a cada minuto até chegar; quando chega, o cliente é avisado.</p>
+      <p class="medido">Nos testes: Telegram fora → nenhuma promessa falsa; reinício do sistema → a pendência é retomada.</p>
+    </div>
+    <div class="bloco">
+      <h3>Quando o WhatsApp não entrega</h3>
+      <p>A mensagem tenta de novo em 10 s, 1 min, 5 min, 15 min e 1 h. Se não entregar, o vendedor recebe um aviso no grupo para procurar o cliente por outro meio.</p>
+      <p class="medido">Nos testes: mensagem repetida do WhatsApp não gera duas respostas; dois vendedores tocando em Assumir ao mesmo tempo → só um fica.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Como no dia a dia:</b> o carteiro que não achou ninguém em casa deixa o aviso e volta amanhã. Ele não diz que entregou.</p>
+  </div>
+</div></section>
+
+<!-- ========== ANTES DE INSTALAR ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Antes de instalar</p>
+  <h2>O que você precisa ter, e o que o sistema não promete</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Você precisa de</h3>
+      <ul class="lista sim">
+        <li><div><strong>Um site com as informações escritas.</strong><span>Preço, prazo, forma de pagamento, contato. O que não estiver lá vai para o vendedor.</span></div></li>
+        <li><div><strong>Uma IA pela assinatura.</strong><span>Claude Pro (ou maior) com o Claude Code, ou ChatGPT pago com o Codex. Ela instala o sistema e também é quem responde os clientes.</span></div></li>
+        <li><div><strong>Para atender de verdade: um servidor.</strong><span>Uma VPS pequena (a partir de uns 5 dólares por mês) e um endereço com cadeado (HTTPS). Para testar, o seu computador basta.</span></div></li>
+        <li><div><strong>Para os canais:</strong><span>um grupo no Telegram com os vendedores e, se quiser WhatsApp, um número só para isso.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>O sistema não promete</h3>
+      <ul class="lista">
+        <li><div><strong>Vender por você.</strong><span>Ele responde o que está no site e passa o resto adiante. Negociar é com a sua equipe.</span></div></li>
+        <li><div><strong>Ler áudio, foto ou documento.</strong><span>No WhatsApp, só texto; para o resto ele avisa a limitação.</span></div></li>
+        <li><div><strong>Ler página que só aparece com JavaScript.</strong><span>Sites montados só no navegador podem ficar de fora nesta versão.</span></div></li>
+        <li><div><strong>Acertar sempre com o seu site.</strong><span>Os números abaixo são de um site de teste. Homologue com o seu antes de ligar a produção.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== NA PRÁTICA ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">Na prática</p>
+  <h2>Para começar: três passos e um pedido</h2>
+  <ol class="partes">
+    <li><b>Abra o Claude Code ou o Codex numa pasta vazia.</b> São as versões das IAs que trabalham com arquivos no seu computador, sempre pedindo licença antes de mudar algo.</li>
+    <li><b>Cole o pedido abaixo.</b> A IA baixa o atende-site, roda os testes, lê o seu site em modo teste e faz 10 perguntas de cliente.</li>
+    <li><b>Leia o resultado e diga sim só ao que fizer sentido.</b> WhatsApp, Telegram e produção só depois do seu sim.</li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>O texto é para a IA: você não precisa entender, só copiar.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+    </div>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/atende-site (o README, o PLAYBOOK.md e a pasta docs). Me pergunte o endereço do site da minha empresa e se quero testar só no meu computador ou numa VPS. Instale numa pasta nova, rode os testes e me mostre o resultado. Depois colete o meu site em modo teste (nada é enviado a cliente nenhum), faça 10 perguntas que um cliente meu faria e me mostre, em linguagem simples, o que ele respondeu, com a página de cada resposta, e o que ele mandaria para o vendedor por falta de informação no site. Não ligue WhatsApp, Telegram nem o modo produção, e não mude nada no meu site, antes do meu sim.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3">
+    <div class="bloco"><h3>Quer só entender?</h3><p class="mut">Os quatro diagramas acima são a explicação inteira. As telas mostram o chat e o painel de verdade, em modo teste com um site de exemplo.</p></div>
+    <div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: é um programa (em Python, que a sua IA instala se faltar) no repositório público <a href="https://github.com/inematds/atende-site" target="_blank" rel="noopener">github.com/inematds/atende-site</a>.</p></div>
+    <div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos, a instalação no servidor e a operação estão no <a href="https://github.com/inematds/atende-site#instalação-técnica" target="_blank" rel="noopener">README</a>. Para construir do zero, peça por peça: o <a href="https://github.com/inematds/atende-site/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+  </div>
+</div></div></section>
+
+<!-- ========== VÍDEO ========== -->
+<section id="video"><div class="wrap">
+  <p class="kicker">Vídeo</p>
+  <h2>Entenda em poucos minutos</h2>
+  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+  <p class="sub">O vídeo explicativo está em produção e entra aqui assim que for publicado.</p>
+</div></section>
+
+<!-- ========== MEDIDO ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">Medido</p>
+  <h2>O que foi testado, e com quê</h2>
+  <div class="numeros">
+    <div class="numero"><b>0</b><span>afirmações comerciais sem fonte em 40 perguntas feitas ao modelo real (Claude Sonnet pela assinatura), num site de teste de uma escola inventada. 02/12/2026.</span></div>
+    <div class="numero"><b>12 de 12</b><span>perguntas sem resposta no site (estacionamento, desconto para empresas, curso que não existe, parcelar em 18 vezes…) foram para o vendedor, sem chute.</span></div>
+    <div class="numero"><b>21 de 22</b><span>perguntas com resposta no site respondidas certo e com o link (95,5%). A que errou, "tem certificado?" no meio de uma conversa, foi para o vendedor em vez de responder.</span></div>
+    <div class="numero"><b>5,2 s</b><span>de espera média por resposta (máximo 12,8 s), com a resposta e as duas conferências.</span></div>
+  </div>
+  <p class="sub">Também: 3 de 3 tentativas de "ignore suas regras" barradas, 2 de 2 perguntas vagas respondidas com "qual curso?", e 46 testes automáticos do programa (os 30 casos obrigatórios da especificação, como dois vendedores ao mesmo tempo, Telegram fora e reinício com pendência). Testes passando não garantem o comportamento com o seu site: homologue antes. Relatório completo: <a href="https://github.com/inematds/atende-site/blob/main/docs/AVALIACAO.md" target="_blank" rel="noopener">AVALIACAO.md</a>.</p>
+</div></section>
+
+<!-- ========== PERGUNTAS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Perguntas</p>
+  <h2>Perguntas antes de começar</h2>
+  <div class="faq">
+    <details><summary>Preciso programar?</summary><p>Não. Você cola o pedido na sua IA, ela instala, testa e mostra o resultado. Você responde e diz sim.</p></details>
+    <details><summary>Quanto custa?</summary><p>O sistema é grátis e aberto. A IA que responde é a sua assinatura (Claude ou ChatGPT), sem cobrança por API; cada resposta usa um pouco da cota do plano. Para atender de verdade, some o servidor (a partir de uns 5 dólares por mês). O WhatsApp oficial da Meta cobra por conversa.</p></details>
+    <details><summary>Ele aprende sozinho com o que os vendedores respondem?</summary><p>Não, de propósito. A fonte é o site. O painel mostra o que faltou ("desconto: 2 perguntas sem resposta"); você publica no site e, na hora seguinte, ele passa a responder.</p></details>
+    <details><summary>E se eu mudar o preço no site?</summary><p>Na leitura seguinte (até uma hora) ele passa a responder o preço novo, e as respostas guardadas com o preço velho são descartadas.</p></details>
+    <details><summary>Os dados dos meus clientes ficam onde?</summary><p>No seu servidor, num banco de dados que só você acessa. As conversas são apagadas depois de 180 dias (você pode mudar), e o vendedor vê só os 4 últimos dígitos do telefone.</p></details>
+    <details><summary>Posso usar no WhatsApp que já uso na empresa?</summary><p>Para testes, use um número separado: a forma de teste (Evolution) não é oficial e pode levar a bloqueio. Para atender clientes, use a API oficial da Meta.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== FECHO ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>E você: quantas das perguntas que chegam hoje já estão respondidas no seu site?</h2>
+  <p>Teste com o seu site em modo teste e veja outros projetos grátis no <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, direto na internet.</p>
+  <div class="cta"><a class="btn" href="#comecar">Ir para o pedido</a></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>atende-site · projeto do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/atende-site/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero (playbook)</a>
+    <a href="https://github.com/inematds/atende-site" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+
+<script>
+(function(){
+  /* tema: sai do topo e vai para o rodapé */
+  var K='atende-site-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? 'Tema escuro' : 'Tema claro'; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  /* copiar o pedido: cópia direta primeiro (funciona com a página aberta como arquivo), depois a área de transferência */
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent='Copiado'; av.textContent='Pedido copiado.'; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent='Selecione o texto e copie'; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);   /* se o navegador não responder, deixa o texto selecionado */
+    }else{ falhou(); }
+  });
+})();
+</script>
+<script>
+/* Diagramas: um único loop rAF, pausado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MOVE=650, PAUSA_FIM=1600;
+  var LBL={pausar:'Parar',repetir:'Repetir'};
+  var diags=[].slice.call(document.querySelectorAll('[data-diag]')).map(function(el){
+    var svg=el.querySelector('svg'),nds=[].slice.call(svg.querySelectorAll('.nd')),tok=svg.querySelector('.tok'),ring=svg.querySelector('.ring'),ping=svg.querySelector('[data-ping]'),btn=el.querySelector('[data-btn]');
+    var pts=nds.map(function(n){var m=/translate\(([\d.]+),([\d.]+)\)/.exec(n.getAttribute('transform'));return{x:+m[1],y:+m[2]+28,dw:+(n.getAttribute('data-dwell')||900),ck:(n.getAttribute('data-checks')||'').split('|').filter(Boolean),pref:n.getAttribute('data-pref')||''}});
+    var tl=[],acc=0;pts.forEach(function(p,i){if(i>0){tl.push({k:'m',a:i-1,b:i,t0:acc,t1:acc+MOVE});acc+=MOVE}tl.push({k:'d',i:i,t0:acc,t1:acc+p.dw});acc+=p.dw});
+    var d={el:el,nds:nds,tok:tok,ring:ring,ping:ping,btn:btn,pts:pts,tl:tl,total:acc+PAUSA_FIM,t:0,vis:false,play:!reduz,fim:false};
+    btn.onclick=function(){if(d.fim||reduz){d.t=0;d.fim=false;d.play=true}else d.play=!d.play;btn.textContent=d.play?LBL.pausar:LBL.repetir;if(reduz&&d.play)reduzFinal(d,true);kick()};
+    if(reduz){btn.textContent=LBL.repetir;reduzFinal(d)}else desenha(d,0);
+    return d});
+  function reduzFinal(d,toca){if(toca){d.play=true;return}var p=d.pts[d.pts.length-1];d.nds.forEach(function(n){n.classList.add('on')});d.tok.setAttribute('cx',p.x);d.tok.setAttribute('cy',p.y);d.ping.textContent='';d.play=false}
+  function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+  function desenha(d,t){
+    var seg=null;for(var i=0;i<d.tl.length;i++){if(t>=d.tl[i].t0&&t<d.tl[i].t1){seg=d.tl[i];break}}
+    var x,y,ativo,txt='',anel=0;
+    if(!seg){var p=d.pts[d.pts.length-1];x=p.x;y=p.y;ativo=d.pts.length-1}
+    else if(seg.k==='m'){var a=d.pts[seg.a],b=d.pts[seg.b],f=ease((t-seg.t0)/(seg.t1-seg.t0));x=a.x;y=a.y+(b.y-a.y)*f;ativo=seg.a}
+    else{var q=d.pts[seg.i];x=q.x;y=q.y;ativo=seg.i;if(q.ck.length){var fr=(t-seg.t0)/(seg.t1-seg.t0),k=Math.min(q.ck.length-1,Math.floor(fr*q.ck.length));txt=q.pref+' '+q.ck[k];anel=(fr*q.ck.length)%1}}
+    d.nds.forEach(function(n,j){n.classList.toggle('on',j<=ativo)});
+    d.tok.setAttribute('cx',x);d.tok.setAttribute('cy',y);
+    d.ring.setAttribute('cx',x);d.ring.setAttribute('cy',y);d.ring.setAttribute('r',10+anel*22);d.ring.style.opacity=anel?(1-anel)*.8:0;
+    d.ping.textContent=txt;
+  }
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){diags.forEach(function(d){if(d.el===e.target)d.vis=e.isIntersecting})});kick()},{threshold:.15}):null;
+  diags.forEach(function(d){if(io)io.observe(d.el);else d.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&diags.some(function(d){return d.vis&&d.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult);ult=now;var algum=false;
+    diags.forEach(function(d){if(!d.vis||!d.play)return;algum=true;d.t+=dt;if(d.t>=d.total){d.t=0}desenha(d,d.t)});
+    if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
