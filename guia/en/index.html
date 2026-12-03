@@ -753,6 +753,31 @@
   </div>
 </div></div></section>
 
+<!-- ========== DEMO ========== -->
+<section id="demo"><div class="wrap"><div class="col">
+  <p class="kicker">See it working</p>
+  <h2>Put the demo online</h2>
+  <p class="sub">The demo starts three things on your computer or server: the website of a made-up school (Example School), the customer chat, and the dashboard. Everything runs in test mode: nothing is sent to any customer, and WhatsApp and Telegram stay off. It's the fastest way to show someone how the support works.</p>
+  <ol class="partes">
+    <li><b>Open Claude Code or Codex in an empty folder and paste the request below.</b> The AI downloads the project, installs whatever is missing, and starts the demo.</li>
+    <li><b>Open the links that appear.</b> In the chat, ask "How much is the Python course?" (answer with the page link) and "Is there a discount for companies?" (goes to the salesperson). Then see both conversations in the dashboard.</li>
+    <li><b>To shut it down,</b> ask the AI or press Ctrl+C in the demo window.</li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>Request for the AI to start the demo.</p>
+      <button class="btn" id="copiarDemo" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarDemoTxt" data-ok="Copied">Copy the request</span></button>
+    </div>
+<pre id="pedidoDemo">Read the repository https://github.com/inematds/atende-site. Download it into a new folder, install whatever is missing, and start the demo with ./exemplos/demo.sh --rede (the test site of a made-up school and the support in test mode: nothing is sent to anyone). Leave the demo running and show me the three links it prints (chat, dashboard, and test site), the dashboard password, and how to shut it down. Do not turn on WhatsApp, Telegram, or production mode.</pre>
+  </div>
+  <div class="cartoes3">
+    <div class="bloco"><h3>Only on your computer</h3><p class="mut">Without "--rede", the links open only on the machine itself: http://127.0.0.1:18080/demo (chat) and /admin (dashboard, password demo-local).</p></div>
+    <div class="bloco"><h3>On your phone, on the same network</h3><p class="mut">With "--rede", the links use the machine's address on your network (something like http://192.168.1.10:18080/demo) and open on any phone or computer connected to the same Wi-Fi.</p></div>
+    <div class="bloco"><h3>On a server, to show other people</h3><p class="mut">On the VPS the demo is open on the internet: ask the AI to change the dashboard password before starting it and to shut it down when you're done. To serve real customers, the path is the full installation, in the <a href="https://github.com/inematds/atende-site/blob/main/README.en.md#demo" target="_blank" rel="noopener">README</a>.</p></div>
+  </div>
+</div></div></section>
+
 <!-- ========== FECHO ========== -->
 <section class="fecho"><div class="wrap">
   <h2>And you: how many of the questions that reach you today are already answered on your website?</h2>
@@ -797,6 +822,13 @@
     var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
     document.body.removeChild(a); return feito;
   }
+  var bd=document.getElementById('copiarDemo'), ld=document.getElementById('copiarDemoTxt'), td=document.getElementById('pedidoDemo');
+  if(bd) bd.addEventListener('click',function(){   /* pedido da demonstração */
+    var a=document.createElement('textarea'); a.value=td.textContent; a.setAttribute('readonly',''); a.style.position='fixed'; a.style.opacity='0';
+    document.body.appendChild(a); a.select(); var f=false; try{ f=document.execCommand('copy'); }catch(e){} document.body.removeChild(a);
+    if(!f && navigator.clipboard){ navigator.clipboard.writeText(td.textContent); f=true; }
+    var o=ld.dataset.orig||(ld.dataset.orig=ld.textContent); if(f){ ld.textContent=ld.dataset.ok||'Copiado'; setTimeout(function(){ ld.textContent=o; },2500); }
+  });
   var topo=document.getElementById('copiarTopo'); if(topo) topo.addEventListener('click',function(){ if(direto()) ok(); });   /* o botão do topo também copia */
   bt.addEventListener('click',function(){
     if(direto()){ ok(); return; }

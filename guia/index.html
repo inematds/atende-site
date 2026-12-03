@@ -753,6 +753,31 @@
   </div>
 </div></div></section>
 
+<!-- ========== DEMONSTRAÇÃO ========== -->
+<section id="demo"><div class="wrap"><div class="col">
+  <p class="kicker">Ver funcionando</p>
+  <h2>Coloque a demonstração no ar</h2>
+  <p class="sub">A demonstração sobe três coisas no seu computador ou servidor: o site de uma escola inventada (a Escola Exemplo), o chat do cliente e o painel. Tudo em modo teste: nada vai para cliente nenhum, e WhatsApp e Telegram ficam desligados. É o jeito mais rápido de mostrar para alguém como o atendimento funciona.</p>
+  <ol class="partes">
+    <li><b>Abra o Claude Code ou o Codex numa pasta vazia e cole o pedido abaixo.</b> A IA baixa o projeto, instala o que faltar e liga a demonstração.</li>
+    <li><b>Abra os links que aparecerem.</b> No chat, pergunte "Quanto custa o curso de Python?" (resposta com o link da página) e "Tem desconto para empresas?" (vai para o vendedor). Depois veja as duas conversas no painel.</li>
+    <li><b>Para desligar,</b> peça à IA ou aperte Ctrl+C na janela da demonstração.</li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>Pedido para a IA ligar a demonstração.</p>
+      <button class="btn" id="copiarDemo" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarDemoTxt">Copiar o pedido</span></button>
+    </div>
+<pre id="pedidoDemo">Leia o repositório https://github.com/inematds/atende-site. Baixe numa pasta nova, instale o que faltar e ligue a demonstração com ./exemplos/demo.sh --rede (o site de teste de uma escola inventada e o atendimento em modo teste: nada é enviado a ninguém). Deixe a demonstração rodando e me mostre os três links que ela imprimir (chat, painel e site de teste), a senha do painel e como desligar. Não ligue WhatsApp, Telegram nem o modo produção.</pre>
+  </div>
+  <div class="cartoes3">
+    <div class="bloco"><h3>Só no seu computador</h3><p class="mut">Sem o "--rede", os links abrem só na própria máquina: http://127.0.0.1:18080/demo (chat) e /admin (painel, senha demo-local).</p></div>
+    <div class="bloco"><h3>No celular, na mesma rede</h3><p class="mut">Com o "--rede", os links usam o endereço da máquina na sua rede (algo como http://192.168.1.10:18080/demo) e abrem em qualquer celular ou computador conectado ao mesmo Wi-Fi.</p></div>
+    <div class="bloco"><h3>Num servidor, para mostrar a outras pessoas</h3><p class="mut">Na VPS a demonstração fica aberta na internet: peça à IA para trocar a senha do painel antes de ligar e para desligar quando terminar. Para atender clientes de verdade, o caminho é a instalação completa, no <a href="https://github.com/inematds/atende-site/blob/main/README.md#demonstração" target="_blank" rel="noopener">README</a>.</p></div>
+  </div>
+</div></div></section>
+
 <!-- ========== FECHO ========== -->
 <section class="fecho"><div class="wrap">
   <h2>E você: quantas das perguntas que chegam hoje já estão respondidas no seu site?</h2>
@@ -797,6 +822,13 @@
     var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
     document.body.removeChild(a); return feito;
   }
+  var bd=document.getElementById('copiarDemo'), ld=document.getElementById('copiarDemoTxt'), td=document.getElementById('pedidoDemo');
+  if(bd) bd.addEventListener('click',function(){   /* pedido da demonstração */
+    var a=document.createElement('textarea'); a.value=td.textContent; a.setAttribute('readonly',''); a.style.position='fixed'; a.style.opacity='0';
+    document.body.appendChild(a); a.select(); var f=false; try{ f=document.execCommand('copy'); }catch(e){} document.body.removeChild(a);
+    if(!f && navigator.clipboard){ navigator.clipboard.writeText(td.textContent); f=true; }
+    var o=ld.dataset.orig||(ld.dataset.orig=ld.textContent); if(f){ ld.textContent=ld.dataset.ok||'Copiado'; setTimeout(function(){ ld.textContent=o; },2500); }
+  });
   var topo=document.getElementById('copiarTopo'); if(topo) topo.addEventListener('click',function(){ if(direto()) ok(); });   /* o botão do topo também copia */
   bt.addEventListener('click',function(){
     if(direto()){ ok(); return; }

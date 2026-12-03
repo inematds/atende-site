@@ -52,6 +52,19 @@ Lee el repositorio https://github.com/inematds/atende-site (el README, el PLAYBO
 | 11 | Aprobar e ir a producción | panel → Configurações → Registrar AL4 → modo `producao` | 🧠 tú |
 | 12 | Rutina | actualización del sitio cada 60 min, cola de envío, reenvío a Telegram, backup diario | ⚙️ servicio/timer |
 
+### Demostración
+
+Levanta el sitio de prueba (Escuela Ejemplo, inventada, en `tests/site_teste`) y la atención en **modo de prueba**: nada se envía a ningún cliente, WhatsApp y Telegram quedan apagados. Requiere la instalación hecha (`.venv` y el motor de IA configurado).
+
+```bash
+./exemplos/demo.sh                  # solo en esta máquina
+./exemplos/demo.sh --rede           # también en la red local (o en internet, en una VPS)
+./exemplos/demo.sh --rede --ip 192.168.1.50   # elige la IP cuando la máquina tiene más de una red
+ADMIN_SENHA='uma-senha-forte' ./exemplos/demo.sh --rede   # en una VPS: cambia la contraseña del panel
+```
+
+Imprime los enlaces: chat `http://<IP>:18080/demo`, panel `http://<IP>:18080/admin` (contraseña `demo-local`, o la de `ADMIN_SENHA`) y sitio de prueba `http://<IP>:18765/`. Ctrl+C apaga los dos. Los datos quedan en `.demo/` (fuera de git, se puede borrar). Puertos: `PORTA_APP` y `PORTA_SITE`. En una VPS, la demostración queda abierta en internet mientras esté encendida: apágala cuando termines.
+
 ### Instalar en un VPS limpio
 
 ```bash

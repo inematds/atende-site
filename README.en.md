@@ -52,6 +52,19 @@ Read the repository https://github.com/inematds/atende-site (the README, PLAYBOO
 | 11 | Approve and go to production | dashboard → Configurações → Registrar AL4 → mode `producao` | 🧠 you |
 | 12 | Routine | site update every 60 min, send queue, resend to Telegram, daily backup | ⚙️ service/timer |
 
+### Demo
+
+Starts the test site (Example School, made up, in `tests/site_teste`) and the support in **test mode**: nothing is sent to any customer, and WhatsApp and Telegram stay off. It requires the installation to be done (`.venv` and the AI engine configured).
+
+```bash
+./exemplos/demo.sh                  # only on this machine
+./exemplos/demo.sh --rede           # also on the local network (or on the internet, on a VPS)
+./exemplos/demo.sh --rede --ip 192.168.1.50   # pick the IP when the machine has more than one network
+ADMIN_SENHA='uma-senha-forte' ./exemplos/demo.sh --rede   # on a VPS: change the dashboard password
+```
+
+It prints the links: chat `http://<IP>:18080/demo`, dashboard `http://<IP>:18080/admin` (password `demo-local`, or the one in `ADMIN_SENHA`), and test site `http://<IP>:18765/`. Ctrl+C shuts down both. The data stays in `.demo/` (outside git, safe to delete). Ports: `PORTA_APP` and `PORTA_SITE`. On a VPS, the demo stays open on the internet while it is running: shut it down when you're done.
+
 ### Install on a clean VPS
 
 ```bash

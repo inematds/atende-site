@@ -47,7 +47,16 @@
     if (!window.EventSource || fonteSSE) return;
     fonteSSE = new EventSource(BASE + '/api/chat/eventos' + q() + '&depois=' + ultimo);
     fonteSSE.onmessage = function (e) { var m = JSON.parse(e.data); if (pendente && m.autor === 'ia') return; if (m.autor !== 'cliente') mostrar(m); else { vistos[m.id] = 1; ultimo = Math.max(ultimo, m.id); } };
-    fonteSSE.onerror = function () { fonteSSE.close(); fonteSSE = null; setTimeout(ouvir, 4000); }; // reconexão
+    fonteSSE.onerror = function () {   // reconexão; se a sessão não existe mais (servidor zerado), abre outra
+      fonteSSE.close(); fonteSSE = null;
+      api('/api/chat/mensagens' + q() + '&depois=' + ultimo).then(function () { setTimeout(ouvir, 4000); })
+        .catch(function (r) {
+          if (r && (r.status === 401 || r.status === 403 || r.status === 404)) {
+            sessao = null; localStorage.removeItem(CHAVE); lista.textContent = '';
+            if (!janela.hidden) iniciar();
+          } else setTimeout(ouvir, 4000);   // rede fora: tenta de novo
+        });
+    };
   }
   function iniciar() {
     if (sessao) {
