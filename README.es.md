@@ -9,6 +9,8 @@
 Tu cliente pregunta en el chat del sitio o por WhatsApp y recibe la respuesta al instante, **sacada solo de lo que está escrito en tu sitio**, con el enlace de la página que lo prueba. Cuando el sitio no tiene la respuesta, atende-site no inventa: pasa la duda al grupo de los vendedores en Telegram, y la respuesta del vendedor vuelve al cliente por el mismo canal. Un panel muestra las conversaciones, lo que faltó en el sitio y te deja evaluar cada respuesta antes de soltar la atención por sí sola. Corre en tu servidor (Python, SQLite, Docker opcional); la IA es cualquier CLI de suscripción, como `claude -p`.
 
 📖 Guía: **https://inematds.github.io/atende-site/guia/es/** · 🛠️ Construir desde cero: [PLAYBOOK.md](PLAYBOOK.md) (en portugués)
+
+🎬 Video: https://www.youtube.com/watch?v=9xVqYbea6P0 · Short: https://youtube.com/shorts/AVKWa2ZjYEo · en portugués
 <!-- VIDEO: entra aqui o link do vídeo explicativo -->
 
 ## Empieza aquí (sin programar)

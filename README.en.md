@@ -9,6 +9,8 @@
 Your customer asks a question in your website chat or on WhatsApp and gets an instant answer, **taken only from what is written on your site**, with a link to the page that proves it. When the site doesn't have the answer, atende-site doesn't make anything up: it passes the question to the salespeople's group on Telegram, and the salesperson's reply goes back to the customer on the same channel. A dashboard shows the conversations and what was missing from the site, and lets you rate each answer before you let the assistant run on its own. It runs on your server (Python, SQLite, optional Docker); the AI is any subscription CLI, such as `claude -p`.
 
 📖 Guide: **https://inematds.github.io/atende-site/guia/en/** · 🛠️ Build from scratch: [PLAYBOOK.md](PLAYBOOK.md) (in Portuguese)
+
+🎬 Video: https://www.youtube.com/watch?v=9xVqYbea6P0 · Short: https://youtube.com/shorts/AVKWa2ZjYEo · in Portuguese
 <!-- VIDEO: entra aqui o link do vídeo explicativo -->
 
 ## Start here (no coding)
