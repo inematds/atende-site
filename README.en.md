@@ -21,6 +21,14 @@ Open Claude Code or Codex in an empty folder and paste this request. The AI inst
 Read the repository https://github.com/inematds/atende-site (the README, PLAYBOOK.md and the docs folder). Ask me for my company's website address and whether I want to test only on my computer or on a VPS. Install it in a new folder, run the tests and show me the result. Then collect my website in test mode (nothing is sent to any customer), ask 10 questions one of my customers would ask and show me, in plain language, what it answered, with the page behind each answer, and what it would send to a salesperson because the information is missing from the site. Do not turn on WhatsApp, Telegram or production mode, and do not change anything on my website, before I say yes.
 ```
 
+## How much it costs
+
+The guide and the kit are free. You need Claude Pro (or higher) or paid ChatGPT, and the AI's answers use up your plan quota. To serve real customers, add a server, starting at ~US$ 5/month (price as of 02/12/2026), and a domain. Official WhatsApp charges per conversation.
+
+- **🧠 AI:** It installs the system, writes the answers and checks each one. That's about 2 calls per question, and all of them use up your plan quota.
+- **⚙️ Software, no AI:** It reads the website every hour, finds the passages, runs the first check, shows the dashboard and builds the reports. None of this uses AI.
+- **🔌 External service:** Telegram: free. Official WhatsApp: Meta charges per conversation, check the price on the official website. Both are optional and come turned off.
+
 ## What’s in the kit
 
 This kit helps you set up an assistant in your website chat and on WhatsApp that answers using only what's written on your pages and sends any other questions to a salesperson. Here’s what you get:

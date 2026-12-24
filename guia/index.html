@@ -668,6 +668,28 @@
 </div></section>
 
 <!-- ========== ANTES DE INSTALAR ========== -->
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<p class="kicker">Quanto custa</p>
+<h2>O que é grátis e o que gasta IA</h2>
+<p class="sub">O guia e o kit são grátis. Você precisa de Claude Pro (ou maior) ou ChatGPT pago, e as respostas da IA gastam o limite do plano. Para atender de verdade, some um servidor, a partir de ~US$ 5/mês (valor de 02/12/2026), e um domínio. O WhatsApp oficial cobra por conversa.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Instala o sistema, escreve as respostas e confere cada uma. São cerca de 2 chamadas por pergunta, e todas gastam o limite do seu plano.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sem IA</h3><p>Lê o site a cada hora, busca os trechos, faz a primeira conferência, mostra o painel e monta os relatórios. Nada disso gasta IA.</p></div>
+<div class="cu-c"><h3>🔌 Serviço externo</h3><p>Telegram: grátis. WhatsApp oficial: a Meta cobra por conversa, confira o preço no site oficial. Os dois são opcionais e vêm desligados.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td data-l="Etapa">Instalar o sistema com o pedido pronto</td><td data-l="Quem faz">🧠 IA da sua assinatura</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Ler o site e guardar o que mudou</td><td data-l="Quem faz">⚙️ Programa</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Escrever a resposta ao cliente</td><td data-l="Quem faz">🧠 IA da sua assinatura</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo"><code>ia.comando</code></td></tr>
+<tr><td data-l="Etapa">Conferir se a resposta está no site</td><td data-l="Quem faz">🧠 IA, depois da checagem do programa</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo"><code>ia.verificador_comando</code> (vazio usa o de <code>ia.comando</code>)</td></tr>
+<tr><td data-l="Etapa">Passar a dúvida ao vendedor no Telegram</td><td data-l="Quem faz">🔌 API do Telegram</td><td data-l="O que gasta">grátis</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Atender pelo WhatsApp (opcional)</td><td data-l="Quem faz">🔌 API do WhatsApp</td><td data-l="O que gasta">pode cobrar por uso</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Ver conversas e relatórios no painel</td><td data-l="Quem faz">🙋 Você</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+</table></div>
+<p class="cu-n">O modelo que responde fica no arquivo <code>config.yaml</code>; muitas perguntas, novas tentativas e a prova de 40 perguntas gastam mais do limite do plano.</p>
+</div></section>
+
 <section id="precisa"><div class="wrap">
   <p class="kicker">Antes de instalar</p>
   <h2>O que você precisa ter, e o que o sistema não promete</h2>

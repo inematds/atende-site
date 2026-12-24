@@ -21,6 +21,14 @@ Abra o Claude Code ou o Codex numa pasta vazia e cole este pedido. A IA instala,
 Leia o repositório https://github.com/inematds/atende-site (o README, o PLAYBOOK.md e a pasta docs). Me pergunte o endereço do site da minha empresa e se quero testar só no meu computador ou numa VPS. Instale numa pasta nova, rode os testes e me mostre o resultado. Depois colete o meu site em modo teste (nada é enviado a cliente nenhum), faça 10 perguntas que um cliente meu faria e me mostre, em linguagem simples, o que ele respondeu, com a página de cada resposta, e o que ele mandaria para o vendedor por falta de informação no site. Não ligue WhatsApp, Telegram nem o modo produção, e não mude nada no meu site, antes do meu sim.
 ```
 
+## Quanto custa
+
+O guia e o kit são grátis. Você precisa de Claude Pro (ou maior) ou ChatGPT pago, e as respostas da IA gastam o limite do plano. Para atender de verdade, some um servidor, a partir de ~US$ 5/mês (valor de 02/12/2026), e um domínio. O WhatsApp oficial cobra por conversa.
+
+- **🧠 IA:** Instala o sistema, escreve as respostas e confere cada uma. São cerca de 2 chamadas por pergunta, e todas gastam o limite do seu plano.
+- **⚙️ Programa, sem IA:** Lê o site a cada hora, busca os trechos, faz a primeira conferência, mostra o painel e monta os relatórios. Nada disso gasta IA.
+- **🔌 Serviço externo:** Telegram: grátis. WhatsApp oficial: a Meta cobra por conversa, confira o preço no site oficial. Os dois são opcionais e vêm desligados.
+
 ## O que vem no kit
 
 Este kit serve para colocar no seu site e no WhatsApp um atendente que responde só com o que está escrito nas suas páginas e passa o resto ao vendedor. Para isso, você recebe:
