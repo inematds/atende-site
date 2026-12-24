@@ -21,6 +21,28 @@ Open Claude Code or Codex in an empty folder and paste this request. The AI inst
 Read the repository https://github.com/inematds/atende-site (the README, PLAYBOOK.md and the docs folder). Ask me for my company's website address and whether I want to test only on my computer or on a VPS. Install it in a new folder, run the tests and show me the result. Then collect my website in test mode (nothing is sent to any customer), ask 10 questions one of my customers would ask and show me, in plain language, what it answered, with the page behind each answer, and what it would send to a salesperson because the information is missing from the site. Do not turn on WhatsApp, Telegram or production mode, and do not change anything on my website, before I say yes.
 ```
 
+## What’s in the kit
+
+This kit helps you set up an assistant in your website chat and on WhatsApp that answers using only what's written on your pages and sends any other questions to a salesperson. Here’s what you get:
+
+**What the assistant does**
+
+- **[Website reader](app/coletor/coletor.py)**: rereads the pages every hour, saves the text, and updates only what changed.
+- **[Answer with proof](app/verificador/__init__.py)**: checks that the quoted text and any numbers appear on the page. If anything is missing, it sends the question to a salesperson.
+- **[Website chat](widget/chat.js)**: opens a chat window on your website and links to the page used in the answer. It takes one line of code to add.
+- **[WhatsApp integration](app/whatsapp/__init__.py)**: receives and replies to text messages using either a test number or Meta's official service.
+- **[Salespeople's group on Telegram](app/telegram/__init__.py)**: sends the question to the group with Take over and Close buttons, then sends the salesperson's reply back to the customer.
+- **[Dashboard](app/admin/templates)**: shows conversations and what's missing from your website, and lets you try out questions and review answers.
+- **[Daily and weekly reports](app/auditoria/__init__.py)**: summarizes customer conversations and suggests what to publish on your website. You decide what to change.
+- **[AI instructions and synonyms](prompts)**: includes rules for the AI that writes the answers and the checker that reviews them, plus a list of related words to help with search.
+
+**What's included**
+
+- **[Demo with a fictional school](exemplos/demo.sh)**: starts a sample website, chat, and dashboard in test mode without sending anything to customers. It requires the system to be installed first.
+- **[Tests and a 40-question evaluation](scripts/avaliar.py)**: checks that the system follows its rules and measures how accurately the AI answers questions about the sample website. The evaluation counts toward your subscription's usage limit.
+- **[Build playbook (in Portuguese)](PLAYBOOK.md)**: walks you through building and launching the system from an empty folder, with ready-to-use AI prompts and a check at each step.
+- **[Manuals and server files](docs)**: covers installation, messaging channels, and security, and includes files that start the service and back up the data daily.
+
 ---
 
 ## Technical installation

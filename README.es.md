@@ -21,6 +21,28 @@ Abre Claude Code o Codex en una carpeta vacía y pega este pedido. La IA lo inst
 Lee el repositorio https://github.com/inematds/atende-site (el README, el PLAYBOOK.md y la carpeta docs). Pregúntame la dirección del sitio de mi empresa y si quiero probar solo en mi computadora o en una VPS. Instálalo en una carpeta nueva, ejecuta las pruebas y muéstrame el resultado. Después recoge mi sitio en modo prueba (no se envía nada a ningún cliente), haz 10 preguntas que haría un cliente mío y muéstrame, en lenguaje simple, qué respondió, con la página de cada respuesta, y qué enviaría al vendedor por falta de información en el sitio. No actives WhatsApp, Telegram ni el modo producción, y no cambies nada en mi sitio, antes de mi sí.
 ```
 
+## Qué incluye el kit
+
+Este kit te ayuda a instalar en tu sitio y en WhatsApp un asistente que responde solo con lo que está escrito en tus páginas y pasa las demás preguntas a un vendedor. Para eso, recibes lo siguiente:
+
+**Qué hace el asistente**
+
+- **[Lector del sitio](app/coletor/coletor.py)**: vuelve a leer las páginas cada hora, guarda el texto y actualiza solo lo que cambió.
+- **[Respuesta con prueba](app/verificador/__init__.py)**: verifica que el fragmento citado y los números aparezcan en la página. Si alguno no aparece, pasa la duda a un vendedor.
+- **[Chat para tu sitio](widget/chat.js)**: abre una ventana de chat con el enlace a la página que se usó para responder. Lo agregas a tu sitio con una línea de código.
+- **[Conexión con WhatsApp](app/whatsapp/__init__.py)**: recibe y responde mensajes de texto mediante un número de prueba o el servicio oficial de Meta.
+- **[Grupo de los vendedores en Telegram](app/telegram/__init__.py)**: envía la duda al grupo con los botones Asumir y Cerrar, y hace llegar al cliente la respuesta del vendedor.
+- **[Panel](app/admin/templates)**: te muestra las conversaciones y lo que faltó en el sitio, y te permite probar preguntas y evaluar respuestas.
+- **[Informes diarios y semanales](app/auditoria/__init__.py)**: resume las conversaciones con los clientes y sugiere qué publicar en el sitio, sin hacer cambios por su cuenta.
+- **[Instrucciones para la IA y sinónimos](prompts)**: incluye las reglas para la IA que responde y para la que verifica, además de una lista de palabras parecidas para la búsqueda.
+
+**Qué incluye el kit**
+
+- **[Demostración con una escuela ficticia](exemplos/demo.sh)**: pone en marcha un sitio de ejemplo, el chat y el panel en modo de prueba, sin enviar nada a los clientes. Requiere que ya tengas el sistema instalado.
+- **[Pruebas del sistema y evaluación de 40 preguntas](scripts/avaliar.py)**: comprueba que se cumplan las reglas del sistema y mide cuántas preguntas responde bien la IA en el sitio de ejemplo. La evaluación consume parte de la cuota de tu suscripción.
+- **[Playbook de implementación (en portugués)](PLAYBOOK.md)**: te guía desde una carpeta vacía hasta poner el sistema en producción, con instrucciones listas para usar con la IA y una verificación en cada paso.
+- **[Manuales y archivos para el servidor](docs)**: explica cómo instalar el sistema, configurar los canales y protegerlo, e incluye archivos para iniciar el servicio y hacer una copia de seguridad diaria de los datos.
+
 ---
 
 ## Instalación técnica

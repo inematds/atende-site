@@ -21,6 +21,28 @@ Abra o Claude Code ou o Codex numa pasta vazia e cole este pedido. A IA instala,
 Leia o repositório https://github.com/inematds/atende-site (o README, o PLAYBOOK.md e a pasta docs). Me pergunte o endereço do site da minha empresa e se quero testar só no meu computador ou numa VPS. Instale numa pasta nova, rode os testes e me mostre o resultado. Depois colete o meu site em modo teste (nada é enviado a cliente nenhum), faça 10 perguntas que um cliente meu faria e me mostre, em linguagem simples, o que ele respondeu, com a página de cada resposta, e o que ele mandaria para o vendedor por falta de informação no site. Não ligue WhatsApp, Telegram nem o modo produção, e não mude nada no meu site, antes do meu sim.
 ```
 
+## O que vem no kit
+
+Este kit serve para colocar no seu site e no WhatsApp um atendente que responde só com o que está escrito nas suas páginas e passa o resto ao vendedor. Para isso, você recebe:
+
+**O que o atendente faz**
+
+- **[Leitor do site](app/coletor/coletor.py)**: relê as páginas a cada hora, guarda o texto e atualiza só o que mudou.
+- **[Resposta com conferência](app/verificador/__init__.py)**: confere se o trecho citado e os números estão na página; se não estiverem, passa a dúvida ao vendedor.
+- **[Chat para o seu site](widget/chat.js)**: abre uma janela de conversa no site, com o link da página usada na resposta; entra com uma linha de código.
+- **[Ligação com o WhatsApp](app/whatsapp/__init__.py)**: recebe e responde mensagens de texto, por um número de teste ou pelo serviço oficial da Meta.
+- **[Grupo dos vendedores no Telegram](app/telegram/__init__.py)**: leva a dúvida ao grupo, com botões de assumir e encerrar, e devolve a resposta do vendedor ao cliente.
+- **[Painel de controle](app/admin/templates)**: mostra as conversas e o que faltou no site, e deixa você testar perguntas e avaliar respostas.
+- **[Relatórios do dia e da semana](app/auditoria/__init__.py)**: resume os atendimentos e propõe o que publicar no site, sem mudar nada sozinho.
+- **[Instruções da IA e sinônimos](prompts)**: traz as regras de quem responde e de quem confere, e uma lista de palavras parecidas para a busca.
+
+**O que vem junto**
+
+- **[Demonstração com escola inventada](exemplos/demo.sh)**: liga um site de exemplo, o chat e o painel em modo teste, sem enviar nada a clientes; pede o sistema já instalado.
+- **[Testes e prova de 40 perguntas](scripts/avaliar.py)**: confere as regras do sistema e mede os acertos da IA no site de exemplo; a prova gasta a cota da sua assinatura.
+- **[Playbook de construção](PLAYBOOK.md)**: ensina a montar o sistema da pasta vazia ao ar, com pedidos prontos para a IA e uma conferência por passo.
+- **[Manuais e arquivos para o servidor](docs)**: explica instalação, canais e segurança, e traz arquivos que ligam o serviço e fazem a cópia diária dos dados.
+
 ---
 
 ## Instalação técnica
